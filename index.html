@@ -1,225 +1,789 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workflow-CAD: Simulating Engineer Workflows for Agentic CAD Modeling</title>
-  <meta name="description" content="Workflow-CAD: a closed-loop agent whose action space consists of engineer-level workflows extracted from professional CAD modeling videos and feature trees.">
-  <meta property="og:title" content="Simulating Engineer Workflows for Agentic CAD Modeling">
-  <meta property="og:description" content="Workflow-CAD and Workflow-CAD-Bench for Agentic CAD Modeling.">
-  <meta property="og:image" content="https://workflowcad.github.io/static/images/icon.png">
+  <title>Workflow-CAD: Mining and Simulating Engineer Workflows for Agentic CAD Modeling</title>
+  <meta name="description" content="Workflow-CAD is a closed-loop agentic CAD modeling system whose action space consists of engineer-level workflows mined from massive feature trees and assembly relations. Workflow-CAD-Bench is a 200-task benchmark spanning text-to-part, three-view reconstruction, and motion-aware assembly.">
+  <meta property="og:title" content="Workflow-CAD: Mining and Simulating Engineer Workflows for Agentic CAD Modeling">
+  <meta property="og:description" content="Engineer-level workflows for native, editable, and kinematically valid CAD parts and assemblies — plus Workflow-CAD-Bench.">
+  <meta property="og:image" content="https://workflowcad.github.io/static/images/paper/teaser.jpg">
+  <meta property="og:url" content="https://workflowcad.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="static/images/favicon.png">
   <link rel="stylesheet" href="static/css/style.css">
+  <script>
+    // Pick the language before first paint to avoid a flash of the wrong one.
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('wfcad-lang'); } catch (e) {}
+      var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' ? 'zh' : 'en');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="container">
-      <img class="logo" src="static/images/icon.png" alt="Workflow-CAD logo">
-      <h1 class="title">Simulating Engineer Workflows<br>for Agentic CAD Modeling</h1>
-      <p class="subtitle">Workflow-CAD &amp; Workflow-CAD-Bench</p>
-      <nav class="links">
-        <a class="btn" href="#demos">Demos</a>
-        <a class="btn" href="#abstract">Abstract</a>
-        <a class="btn" href="#results">Results</a>
-        <a class="btn" href="https://github.com/workflowcad">GitHub</a>
-      </nav>
+  <!-- ============ Top navigation ============ -->
+  <nav class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img src="static/images/logos/workflow-cad.png" alt="">
+        <span>Workflow-CAD</span>
+      </a>
+      <div class="nav-links">
+        <a href="#showcase"><span class="en">Showcase</span><span class="zh">案例展示</span></a>
+        <a href="#method"><span class="en">Method</span><span class="zh">方法</span></a>
+        <a href="#benchmark"><span class="en">Benchmark</span><span class="zh">基准</span></a>
+        <a href="#results"><span class="en">Results</span><span class="zh">实验结果</span></a>
+        <a href="#bibtex"><span class="en">BibTeX</span><span class="zh">引用</span></a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en">EN</button>
+        <button type="button" data-set-lang="zh">中文</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ Hero ============ -->
+  <header class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="wordmark">
+        <img class="wordmark-icon" src="static/images/logos/workflow-cad.png" alt="Workflow-CAD logo">
+        <span class="wordmark-text"><span class="wm-a">Workflow</span><span class="wm-b">-CAD</span></span>
+      </div>
+
+      <h1 class="title">
+        <span class="en">Mining and Simulating Engineer Workflows<br>for Agentic CAD Modeling</span>
+        <span class="zh">面向智能体 CAD 建模的<br>工程师工作流挖掘与模拟</span>
+      </h1>
+
+      <div class="authors">
+        <span class="author">Sunqi Fan<sup>1</sup></span>
+        <span class="author">Runqi Yin<sup>1</sup></span>
+        <span class="author">Lingshan Chen<sup>1</sup></span>
+        <span class="author">Zhiguang Liu<sup>2</sup></span>
+        <span class="author-break" aria-hidden="true"></span>
+        <span class="author">Yongming Rao<sup>2</sup></span>
+        <span class="author">Qun-Ce Xu<sup>1</sup></span>
+        <span class="author">Shi-Min Hu<sup>1</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <span class="affil">
+          <img src="static/images/logos/tsinghua.png" alt="">
+          <span><sup>1</sup><span class="en">Tsinghua University</span><span class="zh">清华大学</span></span>
+        </span>
+        <span class="affil">
+          <img src="static/images/logos/hunyuan-symbol.png" alt="">
+          <span><sup>2</sup><span class="en">Tencent Hunyuan</span><span class="zh">腾讯混元</span></span>
+        </span>
+      </div>
+
+      <div class="hero-links">
+        <span class="btn btn-disabled" title="Coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="en">Paper (soon)</span><span class="zh">论文（即将发布）</span>
+        </span>
+        <a class="btn" href="https://github.com/workflowcad/Workflow-CAD" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span class="en">Code &amp; Data</span><span class="zh">代码与数据</span>
+        </a>
+        <a class="btn btn-ghost" href="#video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+          <span class="en">Video</span><span class="zh">视频</span>
+        </a>
+        <a class="btn btn-ghost" href="#bibtex">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7h4v4H9a2 2 0 0 0 2 2v2a4 4 0 0 1-4-4zm8 0h4v4h-2a2 2 0 0 0 2 2v2a4 4 0 0 1-4-4z"/></svg>
+          BibTeX
+        </a>
+      </div>
+
+      <figure class="hero-video reveal" id="video">
+        <div class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>Workflow-CAD · SolidWorks</span></div>
+          <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata" poster="static/images/posters/system.jpg">
+            <source src="static/videos/system.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span class="en">The Workflow-CAD agent operating native SolidWorks end-to-end: text-to-part generation, reconstruction from three-view drawings, and assemblies whose motion is verified before completion.</span>
+          <span class="zh">Workflow-CAD 智能体端到端操作原生 SolidWorks：从文本生成零件、从三视图重建零件，并在完成前验证装配体的运动。</span>
+        </figcaption>
+      </figure>
     </div>
   </header>
 
   <main>
-    <section id="demos" class="section">
+
+    <!-- ============ Key numbers ============ -->
+    <section class="stats-band">
+      <div class="container stats">
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="0.78" data-decimals="2">0.78</span></div>
+          <div class="stat-label"><span class="en">overall pass@1, best among agentic CAD systems</span><span class="zh">整体 pass@1，智能体 CAD 系统中最佳</span></div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num">+<span data-count="22">22</span><small>pp</small></div>
+          <div class="stat-label"><span class="en">assembly pass@1 over CADDesigner</span><span class="zh">装配赛道 pass@1 超越 CADDesigner</span></div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num">&minus;<span data-count="37">37</span><small>%</small></div>
+          <div class="stat-label"><span class="en">tokens per task vs. CADDesigner</span><span class="zh">单任务 token 消耗（对比 CADDesigner）</span></div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="0.97" data-decimals="2">0.97</span></div>
+          <div class="stat-label"><span class="en">overall pass@1 with GPT-6-Astra; humans reach 0.45</span><span class="zh">搭配 GPT-6-Astra 的整体 pass@1；人类为 0.45</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Teaser ============ -->
+    <section class="section">
       <div class="container">
-        <h2>Demos</h2>
-
-        <figure class="video-card">
-          <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata" poster="static/images/demo1_poster.jpg">
-            <source src="static/videos/demo1.mp4" type="video/mp4">
-          </video>
-          <figcaption>Workflow-CAD operating SolidWorks across multiple modeling tasks in parallel.</figcaption>
-        </figure>
-
-        <figure class="video-card">
-          <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata" poster="static/images/demo2_poster.jpg">
-            <source src="static/videos/demo2.mp4" type="video/mp4">
-          </video>
-          <figcaption>End-to-end examples: text-to-part generation, part reconstruction from three-view drawings, and kinematically-valid assemblies (gear train, four-bar linkage) verified by motion checks.</figcaption>
+        <figure class="teaser reveal">
+          <img class="zoomable" src="static/images/paper/teaser.jpg" alt="Grid of native CAD models created autonomously by Workflow-CAD" loading="lazy">
+          <figcaption>
+            <span class="en">Native SolidWorks models created <strong>fully autonomously</strong> by Workflow-CAD. Every model keeps an editable parametric feature tree.</span>
+            <span class="zh">由 Workflow-CAD <strong>完全自主</strong>创建的原生 SolidWorks 模型，每个模型都保留可编辑的参数化特征树。</span>
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="abstract" class="section alt">
+    <!-- ============ Abstract ============ -->
+    <section class="section alt" id="abstract">
       <div class="container narrow">
-        <h2>Abstract</h2>
-        <p>
-          Large language models (LLMs) can now operate professional CAD software, yet most Agentic CAD
-          systems either generate intermediate modeling code like CadQuery or emit low-level API calls one
-          by one. The former struggles to generate complex CAD models in a single pass, whereas the latter
-          creates long-horizon tasks in which errors readily accumulate. To overcome these limitations, we
-          present <strong>Workflow-CAD</strong>, a closed-loop agent whose action space consists of
-          engineer-level workflows extracted from professional CAD modeling videos and feature trees. We
-          compare the Atomic API and Workflow interfaces under a controlled protocol and find that the
-          latter significantly outperforms the former. We also introduce <strong>Workflow-CAD-Bench</strong>,
-          a holistic Agentic CAD Modeling benchmark spanning text-to-part generation, CAD reconstruction from
-          three-view drawings, and generation of complex, physically-plausible and kinematically-valid
-          assemblies. Beyond comparing Agentic CAD Modeling systems, Workflow-CAD-Bench also evaluates the
-          underlying LLMs' ability to use tools and perform autonomous modeling.
-        </p>
+        <p class="eyebrow"><span class="en">Abstract</span><span class="zh">摘要</span></p>
+        <h2 class="section-title"><span class="en">Engineer-level actions for agentic CAD</span><span class="zh">让智能体像工程师一样建模</span></h2>
+        <div class="abstract reveal">
+          <p class="en">
+            Large Language Models (LLMs) are increasingly employed to automate CAD modeling, yet most agentic CAD
+            systems either generate intermediate modeling code like CadQuery or emit low-level API calls one by one.
+            The former struggles to generate complex CAD models in a single pass, whereas the latter creates
+            excessively long-horizon tasks in which errors accumulate. To overcome these limitations, we present
+            <strong>Workflow-CAD</strong>, a closed-loop agentic CAD modeling system whose action space consists of
+            <em>engineer-level workflows</em> extracted from massive feature trees and assembly relations. We also
+            introduce <strong>Workflow-CAD-Bench</strong>, a holistic agentic CAD modeling benchmark spanning
+            text-to-part generation, CAD reconstruction from three-view drawings, and generation of complex,
+            physically plausible and kinematically valid assemblies. Experiments show that Workflow-CAD outperforms
+            existing agentic CAD modeling systems by a large margin. Especially on motion-aware assembly,
+            Workflow-CAD improves pass@1 over CADDesigner by 22 percentage points. Beyond comparing agentic CAD
+            modeling systems, Workflow-CAD-Bench also evaluates the underlying LLMs' ability to use tools and
+            perform autonomous spatial modeling.
+          </p>
+          <p class="zh">
+            大语言模型（LLM）正越来越多地被用于自动化 CAD 建模，但现有的大多数智能体 CAD 系统要么生成 CadQuery
+            等中间建模代码，要么逐条调用底层 API。前者难以一次性生成复杂的 CAD 模型，后者则使任务变得极长，误差不断累积。
+            为克服这些局限，我们提出 <strong>Workflow-CAD</strong>——一个闭环的智能体 CAD 建模系统，其动作空间由从海量特征树与装配关系中提取出的
+            <em>工程师级工作流</em>构成。我们还提出了 <strong>Workflow-CAD-Bench</strong>，一个全面的智能体 CAD 建模基准，涵盖文本到零件生成、
+            基于三视图的 CAD 重建，以及复杂、物理合理且运动学有效的装配体生成。实验表明，Workflow-CAD 大幅领先现有的智能体 CAD 建模系统；
+            尤其在运动感知装配任务上，其 pass@1 比 CADDesigner 高出 22 个百分点。除了比较智能体 CAD 系统之外，Workflow-CAD-Bench
+            还可用于评估底层 LLM 的工具调用能力与自主空间建模能力。
+          </p>
+        </div>
       </div>
     </section>
 
-    <section id="results" class="section">
+    <!-- ============ Showcase ============ -->
+    <section class="section dark" id="showcase">
       <div class="container">
-        <h2>Results</h2>
+        <p class="eyebrow light"><span class="en">Showcase</span><span class="zh">案例展示</span></p>
+        <h2 class="section-title light">
+          <span class="en">Complex mechanisms, built and moved inside SolidWorks</span>
+          <span class="zh">在 SolidWorks 中构建并驱动复杂机构</span>
+        </h2>
+        <p class="section-lead light">
+          <span class="en">Multi-part machines modeled through the Workflow-CAD SolidWorks add-in: every component is a native part, every connection a native mate, and the finished mechanism is driven to check that it moves plausibly.</span>
+          <span class="zh">以下多零件机械均通过 Workflow-CAD 的 SolidWorks 插件建模：每个零部件都是原生零件，每个连接都是原生配合，完成后的机构会被驱动以检验其运动是否合理。</span>
+        </p>
 
-        <article class="result-table">
-          <h3>Action interfaces for LLM-driven CAD</h3>
+        <div class="showcase-grid">
+
+          <!-- Beam pumping unit -->
+          <article class="mech-card wide reveal" data-tabs>
+            <div class="mech-stage">
+              <video class="tab-pane active" data-pane="motion" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/pumpjack_motion.jpg">
+                <source src="static/videos/solidworks_demo/pumpjack_motion.mp4" type="video/mp4">
+              </video>
+              <video class="tab-pane" data-pane="orbit" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/pumpjack_orbit.jpg">
+                <source src="static/videos/solidworks_demo/pumpjack_orbit360.mp4" type="video/mp4">
+              </video>
+              <video class="tab-pane" data-pane="build" muted loop playsinline preload="none" controls disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/pumpjack_build.jpg">
+                <source src="static/videos/solidworks_demo/pumpjack_build_30x.mp4" type="video/mp4">
+              </video>
+              <img class="tab-pane zoomable" data-pane="shot" src="static/images/showcase/pumpjack_plugin.png" alt="Beam pumping unit in SolidWorks with the Workflow-CAD add-in" loading="lazy">
+            </div>
+            <div class="mech-body">
+              <div class="mech-head">
+                <h3><span class="en">Beam Pumping Unit</span><span class="zh">游梁式抽油机</span></h3>
+                <div class="tabs">
+                  <button class="tab active" data-tab="motion"><span class="en">Motion</span><span class="zh">运动</span></button>
+                  <button class="tab" data-tab="orbit">360°</button>
+                  <button class="tab" data-tab="build"><span class="en">Build · 30×</span><span class="zh">构建 · 30×</span></button>
+                  <button class="tab" data-tab="shot"><span class="en">Add-in</span><span class="zh">插件界面</span></button>
+                </div>
+              </div>
+              <p>
+                <span class="en">Motor, belt sheaves, gear reducer, crank, pitman, walking beam and horsehead form one closed transmission chain, driven from the motor to the polished rod.</span>
+                <span class="zh">电机、皮带轮、齿轮减速器、曲柄、连杆、游梁与驴头构成一条闭合传动链，由电机一路驱动至光杆。</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- SCARA robot -->
+          <article class="mech-card reveal" data-tabs>
+            <div class="mech-stage">
+              <video class="tab-pane active" data-pane="motion" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/scara_motion.jpg">
+                <source src="static/videos/solidworks_demo/scara_motion_1.5x.mp4" type="video/mp4">
+              </video>
+              <video class="tab-pane" data-pane="orbit" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/scara_orbit.jpg">
+                <source src="static/videos/solidworks_demo/scara_orbit360.mp4" type="video/mp4">
+              </video>
+              <video class="tab-pane" data-pane="build" muted loop playsinline preload="none" controls disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/scara_build.jpg">
+                <source src="static/videos/solidworks_demo/scara_build_20x.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="mech-body">
+              <div class="mech-head">
+                <h3><span class="en">SCARA Robot Cell</span><span class="zh">SCARA 机器人工作站</span></h3>
+                <div class="tabs">
+                  <button class="tab active" data-tab="motion"><span class="en">Motion · 1.5×</span><span class="zh">运动 · 1.5×</span></button>
+                  <button class="tab" data-tab="orbit">360°</button>
+                  <button class="tab" data-tab="build"><span class="en">Build · 20×</span><span class="zh">构建 · 20×</span></button>
+                </div>
+              </div>
+              <p>
+                <span class="en">An articulated SCARA arm with its column, links and quill, assembled on a workbench and swept through its working poses.</span>
+                <span class="zh">带立柱、大小臂与升降轴的 SCARA 机械臂，装配在工作台上，并遍历其工作姿态。</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Sewing machine -->
+          <article class="mech-card reveal" data-tabs>
+            <div class="mech-stage">
+              <video class="tab-pane active" data-pane="motion" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/sewing_motion.jpg">
+                <source src="static/videos/solidworks_demo/sewing_motion.mp4" type="video/mp4">
+              </video>
+              <video class="tab-pane" data-pane="orbit" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/sewing_orbit.jpg">
+                <source src="static/videos/solidworks_demo/sewing_orbit360.mp4" type="video/mp4">
+              </video>
+              <img class="tab-pane zoomable" data-pane="shot" src="static/images/showcase/sewing_plugin.png" alt="Sewing machine in SolidWorks with the Workflow-CAD add-in" loading="lazy">
+            </div>
+            <div class="mech-body">
+              <div class="mech-head">
+                <h3><span class="en">Sewing Machine</span><span class="zh">缝纫机</span></h3>
+                <div class="tabs">
+                  <button class="tab active" data-tab="motion"><span class="en">Motion</span><span class="zh">运动</span></button>
+                  <button class="tab" data-tab="orbit">360°</button>
+                  <button class="tab" data-tab="shot"><span class="en">Add-in</span><span class="zh">插件界面</span></button>
+                </div>
+              </div>
+              <p>
+                <span class="en">Handwheel, belt drive, needle bar and an under-table gear train: several coupled transmission chains in one assembly.</span>
+                <span class="zh">手轮、皮带传动、针杆与台下齿轮系：多条相互耦合的传动链集成于同一装配体中。</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Mechanical keyboard -->
+          <article class="mech-card wide reveal" data-tabs>
+            <div class="mech-stage">
+              <video class="tab-pane active" data-pane="build" muted loop playsinline preload="none" controls disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/keyboard_build.jpg">
+                <source src="static/videos/solidworks_demo/keyboard_build.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="mech-body">
+              <div class="mech-head">
+                <h3><span class="en">Mini Mechanical Keyboard</span><span class="zh">迷你机械键盘</span></h3>
+                <div class="tabs">
+                  <button class="tab active" data-tab="build"><span class="en">Build</span><span class="zh">构建过程</span></button>
+                </div>
+              </div>
+              <p>
+                <span class="en">A live session in the add-in: the user states the design in plain language, and the agent plans, calls workflows, inspects the model and repairs it step by step until the keyboard is complete.</span>
+                <span class="zh">插件中的一次完整会话：用户用自然语言描述设计，智能体逐步规划、调用工作流、检查模型并修正，直至键盘建模完成。</span>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Why workflows ============ -->
+    <section class="section" id="why">
+      <div class="container">
+        <p class="eyebrow"><span class="en">Motivation</span><span class="zh">研究动机</span></p>
+        <h2 class="section-title"><span class="en">The action space matters</span><span class="zh">动作空间决定上限</span></h2>
+        <p class="section-lead">
+          <span class="en">Reliable CAD construction is not only limited by model reasoning; it also depends on the <em>actions</em> the model reasons with. Existing interfaces either require long sequences of low-level actions or put a whole modeling procedure inside free-form code with few intermediate checks.</span>
+          <span class="zh">可靠的 CAD 建模不仅受限于模型的推理能力，也取决于模型用来推理的<em>动作</em>。现有接口要么需要冗长的底层动作序列，要么把整个建模过程塞进缺少中间检查的自由代码中。</span>
+        </p>
+
+        <figure class="figure reveal">
+          <img class="zoomable" src="static/images/paper/interfaces.png" alt="Comparison of five action interfaces for LLM-driven CAD" loading="lazy">
+          <figcaption>
+            <span class="en">Five action interfaces for LLM-driven CAD. GUI, COM and CadQuery summarize prior work; Atomic API is our controlled low-level baseline; Workflow is our engineer-level interface.</span>
+            <span class="zh">LLM 驱动 CAD 的五类动作接口。GUI、COM 与 CadQuery 代表已有工作；Atomic API 是我们的受控底层基线；Workflow 是我们提出的工程师级接口。</span>
+          </figcaption>
+        </figure>
+
+        <div class="compare-grid">
+          <div class="compare-card bad reveal">
+            <h4>GUI · Atomic API</h4>
+            <p><span class="en">One engineering step becomes many clicks or API calls. Horizons explode and errors accumulate.</span><span class="zh">一个工程步骤被拆成大量点击或 API 调用，任务极长，误差累积。</span></p>
+          </div>
+          <div class="compare-card bad reveal">
+            <h4>CadQuery · COM</h4>
+            <p><span class="en">The whole procedure lives in free-form code, with only coarse kernel or interpreter errors as feedback. CadQuery also loses the native feature tree.</span><span class="zh">整个建模过程写在自由代码里，只能得到粗粒度的内核或解释器报错；CadQuery 还会丢失原生特征树。</span></p>
+          </div>
+          <div class="compare-card good reveal">
+            <h4>Workflow <span class="pill">ours</span></h4>
+            <p><span class="en">A typed, reusable composition of modeler actions that expresses engineering intent: it resolves semantic references, validates inputs, verifies the geometric effect and rolls back on failure, all inside the native modeler.</span><span class="zh">将建模器动作组合成类型化、可复用的工程意图表达：在原生建模器中完成语义引用解析、输入校验、几何效果验证，并在失败时自动回滚。</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Method ============ -->
+    <section class="section alt" id="method">
+      <div class="container">
+        <p class="eyebrow"><span class="en">Method</span><span class="zh">方法</span></p>
+        <h2 class="section-title"><span class="en">From human feature trees to agent workflows</span><span class="zh">从人类特征树到智能体工作流</span></h2>
+
+        <figure class="figure reveal">
+          <img class="zoomable" src="static/images/paper/overview.png" alt="Overview of Workflow-CAD" loading="lazy">
+          <figcaption>
+            <span class="en">Overview of Workflow-CAD. <b>Top:</b> engineers operate CAD software, producing large collections of models with complete editing histories. <b>Bottom:</b> an agent uses workflows mined from these histories to construct CAD models the same way engineers do.</span>
+            <span class="zh">Workflow-CAD 概览。<b>上：</b>工程师操作 CAD 软件，产生大量带有完整编辑历史的模型。<b>下：</b>智能体使用从这些历史中挖掘出的工作流，以与工程师相同的方式自动构建 CAD 模型。</span>
+          </figcaption>
+        </figure>
+
+        <!-- Mining -->
+        <div class="mining">
+          <div class="mine-card reveal">
+            <div class="mine-top">
+              <span class="mine-tag"><span class="en">Part workflows</span><span class="zh">零件工作流</span></span>
+              <div class="mine-flow">
+                <div><b>~8.5K</b><span class="en">parts with full feature trees</span><span class="zh">带完整特征树的零件</span></div>
+                <i class="arrow"></i>
+                <div><b>26</b><span class="en">callable workflows</span><span class="zh">可调用工作流</span></div>
+              </div>
+            </div>
+            <p class="src"><span class="en">Sources:</span><span class="zh">数据来源：</span> CAD-1K · Fusion 360 Gallery</p>
+            <ol class="steps">
+              <li><span class="en"><b>Group by intent.</b> Merge feature variants with the same geometry and checks (e.g. blind / mid-plane / up-to-surface → one <code>extrude</code>).</span><span class="zh"><b>按意图归并。</b>将几何与检查方式相同的特征变体合并（如给定深度 / 两侧对称 / 成形到面 → 同一个 <code>extrude</code>）。</span></li>
+              <li><span class="en"><b>Factor sketches</b> into a shared language of 8 typed profile primitives — <em>what to draw</em>, independent of <em>which feature uses it</em>.</span><span class="zh"><b>拆解草图</b>为 8 种共享的类型化轮廓基元——将<em>画什么</em>与<em>被哪个特征使用</em>解耦。</span></li>
+              <li><span class="en"><b>Keep the checkable.</b> Retain a candidate only if it has a reusable schema, a pre-check, and a measurable success condition with rollback.</span><span class="zh"><b>只保留可验证的。</b>仅当候选具备可复用的参数模式、执行前检查以及可度量的成功条件（含回滚）时才予以保留。</span></li>
+            </ol>
+            <div class="chips">
+              <code>extrude</code><code>cut</code><code>revolve</code><code>sweep</code><code>loft</code><code>hole</code><code>fillet</code><code>shell</code><code>circular_pattern</code><code>view_model</code><span class="more">+16</span>
+            </div>
+            <p class="profiles"><span class="en">Profiles:</span><span class="zh">轮廓基元：</span> circle · rect · regular_polygon · slot · polygon · annular_sector · hull · path</p>
+          </div>
+
+          <div class="mine-card reveal">
+            <div class="mine-top">
+              <span class="mine-tag asm"><span class="en">Assembly workflows</span><span class="zh">装配工作流</span></span>
+              <div class="mine-flow">
+                <div><b>~97.8K</b><span class="en">assemblies (mate graphs)</span><span class="zh">装配体（配合关系图）</span></div>
+                <i class="arrow"></i>
+                <div><b>22</b><span class="en">callable workflows</span><span class="zh">可调用工作流</span></div>
+              </div>
+            </div>
+            <p class="src"><span class="en">Sources:</span><span class="zh">数据来源：</span> AutoMate · Fusion 360 Gallery Assembly</p>
+            <ol class="steps">
+              <li><span class="en">Assemblies <b>grow outward</b> from one grounded main component.</span><span class="zh">装配体从一个固定的主零部件<b>向外生长</b>。</span></li>
+              <li><span class="en"><b>Joint semantics</b> decide which geometry to select and which mates to create.</span><span class="zh"><b>关节语义</b>决定选择哪些几何以及创建哪些配合。</span></li>
+              <li><span class="en">Kinematic <b>loops are closed last</b>, after the open connection tree.</span><span class="zh">先建开放连接树，<b>最后闭合</b>运动学回路。</span></li>
+              <li><span class="en"><b>Motion couplings</b> (gears, screws) come after their supporting joints.</span><span class="zh"><b>运动耦合</b>（齿轮、丝杠）在其支撑关节建立之后添加。</span></li>
+              <li><span class="en">Floating or over-constrained parts are common, so <b>mobility checks</b> are essential.</span><span class="zh">浮动或过约束零件很常见，因此<b>自由度检查</b>必不可少。</span></li>
+            </ol>
+            <div class="chips">
+              <code>joint</code><code>revolute_joint</code><code>mesh_gears</code><code>close_loop</code><code>screw_pair</code><code>rack_pinion</code><code>check_dof</code><code>check_motion</code><code>check_pose</code><span class="more">+13</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Principles -->
+        <h3 class="sub-title"><span class="en">Six workflow design principles</span><span class="zh">六条工作流设计原则</span></h3>
+        <div class="principles">
+          <div class="principle reveal"><span class="pnum">01</span><h4><span class="en">Shared coordinate frame</span><span class="zh">统一坐标系</span></h4><p><span class="en">Canonical (u, v) coordinates, mapped at runtime to the selected plane or face.</span><span class="zh">规范的 (u, v) 坐标，运行时映射到所选基准面或模型面。</span></p></div>
+          <div class="principle reveal"><span class="pnum">02</span><h4><span class="en">Intuitive feature directions</span><span class="zh">直观的特征方向</span></h4><p><span class="en">World direction plus termination rule, mapped to native feature options.</span><span class="zh">用世界方向与终止条件描述，运行时映射为原生特征选项。</span></p></div>
+          <div class="principle reveal"><span class="pnum">03</span><h4><span class="en">Semantic references</span><span class="zh">语义引用</span></h4><p><span class="en">Meaning- or geometry-based descriptions resolved to native entities.</span><span class="zh">基于语义或几何的描述，自动解析为原生实体。</span></p></div>
+          <div class="principle reveal"><span class="pnum">04</span><h4><span class="en">Typed profiles</span><span class="zh">类型化轮廓</span></h4><p><span class="en">Shared 2D primitives with named dimensions, reusable by later features.</span><span class="zh">带命名尺寸的共享二维基元，可被后续特征复用。</span></p></div>
+          <div class="principle reveal"><span class="pnum">05</span><h4><span class="en">Pre-execution checks</span><span class="zh">执行前检查</span></h4><p><span class="en">Region validation and repair hints, without modifying the current model.</span><span class="zh">在不修改当前模型的前提下校验区域并给出修复提示。</span></p></div>
+          <div class="principle reveal"><span class="pnum">06</span><h4><span class="en">Native visual inspection</span><span class="zh">原生视觉检查</span></h4><p><span class="en">Labeled native views for appearance, occlusion and component placement.</span><span class="zh">带标注的原生视图，用于检查外观、遮挡与零部件位置。</span></p></div>
+        </div>
+
+        <!-- Agent loop -->
+        <h3 class="sub-title"><span class="en">Closed-loop agent</span><span class="zh">闭环智能体</span></h3>
+        <div class="loop reveal">
+          <div class="loop-step"><span class="ls-i">1</span><b><span class="en">Select</span><span class="zh">选择</span></b><small><span class="en">LLM picks a workflow from the latest observation</span><span class="zh">LLM 根据最新观测选择工作流</span></small></div>
+          <div class="loop-step"><span class="ls-i">2</span><b><span class="en">Resolve</span><span class="zh">解析</span></b><small><span class="en">semantic references → native entities</span><span class="zh">语义引用 → 原生实体</span></small></div>
+          <div class="loop-step"><span class="ls-i">3</span><b><span class="en">Pre-check</span><span class="zh">预检查</span></b><small><span class="en">validate profiles &amp; inputs</span><span class="zh">校验轮廓与输入</span></small></div>
+          <div class="loop-step"><span class="ls-i">4</span><b><span class="en">Execute</span><span class="zh">执行</span></b><small><span class="en">inside native SolidWorks</span><span class="zh">在原生 SolidWorks 中执行</span></small></div>
+          <div class="loop-step"><span class="ls-i">5</span><b><span class="en">Verify</span><span class="zh">验证</span></b><small><span class="en">volume / extent / body count; DoF &amp; motion</span><span class="zh">体积 / 包络 / 实体数；自由度与运动</span></small></div>
+          <div class="loop-step accent"><span class="ls-i">6</span><b><span class="en">Observe or roll back</span><span class="zh">反馈或回滚</span></b><small><span class="en">return new state, or undo with a repair hint</span><span class="zh">返回新状态，或回滚并给出修复提示</span></small></div>
+        </div>
+        <div class="finish-rules">
+          <p><span class="tag"><span class="en">Part</span><span class="zh">零件</span></span><span class="en"><code>finish</code> is refused unless exactly one solid body exists.</span><span class="zh">仅当模型恰好包含一个实体时才允许 <code>finish</code>。</span></p>
+          <p><span class="tag asm"><span class="en">Assembly</span><span class="zh">装配</span></span><span class="en"><code>finish</code> requires a saved assembly plus passing sampled motion, or a valid prescribed pose with the expected mobility.</span><span class="zh"><code>finish</code> 要求装配体已保存，且通过采样运动检查，或在规定位姿下有效并具有预期自由度。</span></p>
+        </div>
+
+        <!-- Qualitative -->
+        <h3 class="sub-title"><span class="en">The agent at work</span><span class="zh">智能体工作过程</span></h3>
+        <div class="examples reveal" data-tabs>
+          <div class="tabs center">
+            <button class="tab active" data-tab="e1"><span class="en">Text → Part</span><span class="zh">文本 → 零件</span></button>
+            <button class="tab" data-tab="e2"><span class="en">Drawing → Part</span><span class="zh">图纸 → 零件</span></button>
+            <button class="tab" data-tab="e3"><span class="en">Gear train</span><span class="zh">齿轮系</span></button>
+            <button class="tab" data-tab="e4"><span class="en">Four-bar linkage</span><span class="zh">四杆机构</span></button>
+          </div>
+          <div class="example-stage">
+            <figure class="tab-pane active" data-pane="e1">
+              <img class="zoomable" src="static/images/paper/eg1.jpg" alt="Text-to-part example: five-spoke wheel rim" loading="lazy">
+              <figcaption><span class="en">The agent constructs a five-spoke wheel rim from a natural-language specification.</span><span class="zh">智能体根据自然语言描述构建五辐轮毂。</span></figcaption>
+            </figure>
+            <figure class="tab-pane" data-pane="e2">
+              <img class="zoomable" src="static/images/paper/eg2.jpg" alt="Drawing-to-part example: bearing block" loading="lazy">
+              <figcaption><span class="en">The agent interprets a dimensioned three-view drawing and reconstructs the bearing block.</span><span class="zh">智能体读懂带尺寸标注的三视图，并重建对应的轴承座。</span></figcaption>
+            </figure>
+            <figure class="tab-pane" data-pane="e3">
+              <img class="zoomable" src="static/images/paper/eg3.jpg" alt="Assembly example: two-stage gear train" loading="lazy">
+              <figcaption><span class="en">The agent builds a two-stage gear train and verifies its motion, gear ratio and collision-free operation.</span><span class="zh">智能体搭建两级齿轮系，并验证其运动、传动比以及无碰撞运行。</span></figcaption>
+            </figure>
+            <figure class="tab-pane" data-pane="e4">
+              <img class="zoomable" src="static/images/paper/eg4.jpg" alt="Assembly example: crank-rocker four-bar linkage" loading="lazy">
+              <figcaption><span class="en">The agent assembles a crank–rocker four-bar linkage and validates its motion over sampled configurations.</span><span class="zh">智能体装配曲柄摇杆四杆机构，并在采样位形上验证其运动。</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Benchmark ============ -->
+    <section class="section" id="benchmark">
+      <div class="container">
+        <p class="eyebrow"><span class="en">Benchmark</span><span class="zh">基准</span></p>
+        <h2 class="section-title">Workflow-CAD-Bench</h2>
+        <p class="section-lead">
+          <span class="en">200 tasks across three complementary tracks, from static geometry to functional mechanisms. Every score is computed deterministically from the delivered CAD model alone.</span>
+          <span class="zh">三个互补赛道共 200 个任务，从静态几何一直覆盖到功能性机构。所有分数仅依据最终交付的 CAD 模型确定性地计算。</span>
+        </p>
+
+        <figure class="video-card reveal">
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i><span>Workflow-CAD-Bench</span></div>
+            <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata" poster="static/images/posters/bench.jpg">
+              <source src="static/videos/bench.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="en">Representative Workflow-CAD-Bench tasks being modeled in SolidWorks in parallel.</span><span class="zh">在多个 SolidWorks 实例中并行建模的 Workflow-CAD-Bench 代表性任务。</span></figcaption>
+        </figure>
+
+        <div class="bench-layout">
+          <figure class="taxonomy reveal">
+            <img class="zoomable" src="static/images/paper/taxonomy.png" alt="Workflow-CAD-Bench task taxonomy" loading="lazy">
+            <figcaption><span class="en">Task taxonomy across the three tracks.</span><span class="zh">三个赛道的任务分类。</span></figcaption>
+          </figure>
+
+          <div class="tracks">
+            <div class="track reveal">
+              <div class="track-head"><span class="track-n">100</span><div><h4><span class="en">Text-to-part</span><span class="zh">文本到零件</span></h4><small><span class="en">50 easy · 30 medium · 20 hard</span><span class="zh">简单 50 · 中等 30 · 困难 20</span></small></div></div>
+              <p><span class="en">Design briefs with target dimensions and functional details, from common sketch-and-feature parts to routed sweeps and loft transitions. Scored by weighted per-task geometric checks: topology, envelope, features &amp; relations, material distribution and volume.</span><span class="zh">包含目标尺寸与功能细节的设计说明，从常见的草图-特征零件到路径扫描与放样过渡。通过逐任务加权的几何检查评分：拓扑、包络、特征及其关系、材料分布与体积。</span></p>
+            </div>
+            <div class="track reveal">
+              <div class="track-head"><span class="track-n">50</span><div><h4><span class="en">Three-view-to-part</span><span class="zh">三视图到零件</span></h4><small><span class="en">349 drawing-grounded checks</span><span class="zh">349 项基于图纸的检查</span></small></div></div>
+              <p><span class="en">Third-angle engineering drawings with dimensions and callouts; all geometry must be inferred from the image. Plus a projection-similarity score comparing silhouette, near/far depth and material-thickness maps along three axes.</span><span class="zh">带尺寸与标注的第三角投影工程图，所有几何须从图像中推断。另设投影相似度分数，在三个方向上比较轮廓、近/远深度与材料厚度图。</span></p>
+            </div>
+            <div class="track reveal">
+              <div class="track-head"><span class="track-n">50</span><div><h4><span class="en">Motion-aware assembly</span><span class="zh">运动感知装配</span></h4><small><span class="en">629 components · 1–4 DoF</span><span class="zh">629 个零部件 · 1–4 自由度</span></small></div></div>
+              <p><span class="en">Transmissions, closed-loop linkages and articulated robots. A structure check scores rigid groups, joints, mobility, grounding and couplings; a motion check drives 33 mechanisms through their input and poses the other 17, with gated scoring so jammed or drifting mechanisms cannot score high.</span><span class="zh">涵盖传动机构、闭环连杆与多关节机器人。结构检查评估刚体分组、关节、自由度、固定与耦合；运动检查对 33 个机构驱动其输入、对另外 17 个机构施加规定位姿，并采用门控评分，卡死或漂移的机构无法获得高分。</span></p>
+            </div>
+            <div class="validated reveal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4z"/></svg>
+              <p><span class="en"><b>Validated evaluators.</b> All 200 references score 100; 206 text-to-part mutants, 133 three-view negative / rotated / mirrored controls and injected assembly faults are all caught as intended. Every case is reviewed by mechanical-domain experts.</span><span class="zh"><b>评测器经过验证。</b>全部 200 个参考模型均得 100 分；206 个文本赛道几何变异体、133 个三视图负样本 / 旋转 / 镜像对照以及注入的装配故障均被如期识别。每个案例都经过机械领域专家审核。</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Results ============ -->
+    <section class="section alt" id="results">
+      <div class="container">
+        <p class="eyebrow"><span class="en">Results</span><span class="zh">实验结果</span></p>
+        <h2 class="section-title"><span class="en">Best on every track, especially on long-horizon assembly</span><span class="zh">全赛道领先，长程装配优势尤为显著</span></h2>
+
+        <div class="highlights">
+          <div class="hl reveal">
+            <h4><span class="en">Assembly vs. CADDesigner</span><span class="zh">装配赛道对比 CADDesigner</span></h4>
+            <div class="hl-row"><span>pass@1</span><b>0.28 <i>→</i> 0.50</b></div>
+            <div class="hl-row"><span><span class="en">Structure</span><span class="zh">结构分</span></span><b>50.6 <i>→</i> 91.1</b></div>
+            <div class="hl-row"><span><span class="en">Motion</span><span class="zh">运动分</span></span><b>36.3 <i>→</i> 68.3</b></div>
+          </div>
+          <div class="hl reveal">
+            <h4><span class="en">Workflow vs. Atomic API</span><span class="zh">工作流 vs. 原子 API</span></h4>
+            <div class="hl-row"><span><span class="en">Overall pass@1</span><span class="zh">整体 pass@1</span></span><b>0.21 <i>→</i> 0.78</b></div>
+            <div class="hl-row"><span><span class="en">Overall score</span><span class="zh">整体得分</span></span><b>41.2 <i>→</i> 95.1</b></div>
+            <p class="hl-note"><span class="en">Same backbone, budget and harness; only the action space changes.</span><span class="zh">骨干模型、预算与框架完全相同，仅动作空间不同。</span></p>
+          </div>
+          <div class="hl reveal">
+            <h4><span class="en">Overall vs. CADDesigner</span><span class="zh">整体对比 CADDesigner</span></h4>
+            <div class="hl-row"><span>pass@1</span><b>0.69 <i>→</i> 0.78</b></div>
+            <div class="hl-row"><span><span class="en">Score</span><span class="zh">得分</span></span><b>84.3 <i>→</i> 95.1</b></div>
+            <div class="hl-row"><span><span class="en">Tokens / task</span><span class="zh">单任务 token</span></span><b>1250k <i>→</i> 792k</b></div>
+          </div>
+        </div>
+
+        <!-- Main table -->
+        <article class="result-table reveal">
+          <h3><span class="en">Comparison with agentic CAD systems</span><span class="zh">与智能体 CAD 系统的对比</span></h3>
           <p class="table-description">
-            GUI, CadQuery, and COM are routes used by prior work. Atomic API and Workflow use a shared
-            backbone, service, closed-loop agent, and scoring, so they differ only in the actions exposed to
-            the model.
+            <span class="en">All systems use Qwen3.8-Flash-Next as the LLM backbone except IterCAD, which uses its own trained model. Tokens are the mean per task (lower is better); all other metrics are higher-is-better. “–” means the track is not supported.</span>
+            <span class="zh">除 IterCAD 使用自训练模型外，所有系统均以 Qwen3.8-Flash-Next 为 LLM 骨干。Tokens 为单任务平均消耗（越低越好），其余指标越高越好。“–”表示该系统不支持此赛道。</span>
           </p>
           <div class="table-scroll">
-            <table>
+            <table class="num-table">
               <thead>
                 <tr>
-                  <th>Interface</th>
-                  <th>Action unit</th>
-                  <th>Control</th>
-                  <th>Pre-execution check</th>
-                  <th>Post-execution check</th>
-                  <th>Native tree</th>
+                  <th rowspan="2" class="sys"><span class="en">System</span><span class="zh">系统</span></th>
+                  <th colspan="4" class="grp"><span class="en">Text-to-part</span><span class="zh">文本到零件</span></th>
+                  <th colspan="4" class="grp"><span class="en">Three-view-to-part</span><span class="zh">三视图到零件</span></th>
+                  <th colspan="4" class="grp"><span class="en">Assembly</span><span class="zh">装配</span></th>
+                  <th colspan="3" class="grp"><span class="en">Overall</span><span class="zh">整体</span></th>
+                </tr>
+                <tr>
+                  <th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Form</th><th>Tokens</th>
+                  <th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Image</th><th>Tokens</th>
+                  <th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Motion</th><th>Tokens</th>
+                  <th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Tokens</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <th>GUI <a class="citation" href="#ref-comact">[2]</a> <a class="citation" href="#ref-cadworld">[11]</a> <a class="citation" href="#ref-guieda">[37]</a></th>
-                  <td>Mouse / keyboard event grounded in a screenshot</td>
-                  <td>closed-loop</td>
-                  <td>none</td>
-                  <td>screenshot only</td>
-                  <td class="check">✓</td>
-                </tr>
-                <tr>
-                  <th>CadQuery <a class="citation" href="#ref-caddesigner">[13]</a> <a class="citation" href="#ref-text2cad">[32]</a> <a class="citation" href="#ref-cadrecode">[50]</a></th>
-                  <td>CadQuery or SimpleCADAPI program in an external OCC kernel</td>
-                  <td>single-turn / closed-loop</td>
-                  <td>none</td>
-                  <td>kernel exception</td>
-                  <td class="check">✗</td>
-                </tr>
-                <tr>
-                  <th>COM <a class="citation" href="#ref-comact">[2]</a></th>
-                  <td>COM / win32com program</td>
-                  <td>closed-loop</td>
-                  <td>none</td>
-                  <td>interpreter exception or screenshot</td>
-                  <td class="check">✓</td>
-                </tr>
-                <tr>
-                  <th>Atomic API</th>
-                  <td>Modeler operations (select, sketch entity, feature)</td>
-                  <td>closed-loop</td>
-                  <td>none</td>
-                  <td>API success flag only; no rollback</td>
-                  <td class="check">✓</td>
-                </tr>
-                <tr class="workflow-row">
-                  <th>Workflow</th>
-                  <td>Extracted engineer-level workflows</td>
-                  <td>closed-loop</td>
-                  <td>profile validity against the plane, face, or axis</td>
-                  <td>expected volume change; rollback on failure</td>
-                  <td class="check">✓</td>
-                </tr>
+                <tr><th class="sys">text-to-cad <a class="cite" href="#ref-texttocad">[1]</a></th>
+                  <td>0.16</td><td>29.3</td><td>0.33</td><td>64.6k</td>
+                  <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><th class="sys">Multi-Agent-CAD <a class="cite" href="#ref-mac">[2]</a></th>
+                  <td>0.21</td><td>42.6</td><td>0.52</td><td>69.0k</td>
+                  <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><th class="sys">IterCAD <a class="cite" href="#ref-itercad">[3]</a></th>
+                  <td>0.06</td><td>22.9</td><td>0.22</td><td>9.1k</td>
+                  <td>0.04</td><td>17.9</td><td>13.6</td><td>18.7k</td>
+                  <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><th class="sys">ComAct <a class="cite" href="#ref-comact">[4]</a></th>
+                  <td>0.12</td><td>33.4</td><td>0.53</td><td>272.2k</td>
+                  <td>0.14</td><td>41.6</td><td>54.1</td><td>285.0k</td>
+                  <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><th class="sys">Atomic API</th>
+                  <td>0.23</td><td>40.2</td><td>0.49</td><td>29.8k</td>
+                  <td>0.36</td><td>61.4</td><td>71.0</td><td>31.3k</td>
+                  <td>0.00</td><td>22.8</td><td>4.1</td><td>139.9k</td>
+                  <td>0.21</td><td>41.2</td><td class="b1">57.7k</td></tr>
+                <tr class="human"><th class="sys"><span class="en">Human baseline</span><span class="zh">人类基线</span></th>
+                  <td>0.56</td><td class="b2">78.5</td><td class="b1">1.00</td><td>–</td>
+                  <td>0.44</td><td>76.2</td><td>78.8</td><td>–</td>
+                  <td>0.22</td><td class="b2">70.2</td><td class="b2">43.2</td><td>–</td>
+                  <td>0.45</td><td>75.9</td><td>–</td></tr>
+                <tr><th class="sys">CADDesigner <a class="cite" href="#ref-caddesigner">[5]</a></th>
+                  <td class="b2">0.85</td><td class="b1">96.5</td><td>0.96</td><td>228.6k</td>
+                  <td class="b2">0.76</td><td class="b2">93.6</td><td class="b2">97.0</td><td>170.6k</td>
+                  <td class="b2">0.28</td><td>50.6</td><td>36.3</td><td>4373.2k</td>
+                  <td class="b2">0.69</td><td class="b2">84.3</td><td>1250.3k</td></tr>
+                <tr class="ours"><th class="sys">Workflow-CAD <span class="pill">ours</span></th>
+                  <td class="b1">0.88</td><td class="b1">96.5</td><td class="b2">0.98</td><td>170.1k</td>
+                  <td class="b1">0.84</td><td class="b1">96.4</td><td class="b1">97.6</td><td>136.7k</td>
+                  <td class="b1">0.50</td><td class="b1">91.1</td><td class="b1">68.3</td><td>2691.0k</td>
+                  <td class="b1">0.78</td><td class="b1">95.1</td><td class="b2">792.0k</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-caption"><strong>Table 1.</strong> Action interfaces for LLM-driven CAD.</p>
+          <p class="legend"><span class="sw b1"></span><span class="en">best</span><span class="zh">最佳</span> <span class="sw b2"></span><span class="en">second best</span><span class="zh">次佳</span></p>
         </article>
 
-        <article class="result-table">
-          <h3>Unified benchmark results</h3>
+        <!-- Backbones -->
+        <article class="result-table reveal">
+          <h3><span class="en">Workflow-CAD across LLM backbones</span><span class="zh">Workflow-CAD 搭配不同 LLM 骨干</span></h3>
           <p class="table-description">
-            Results on the three Workflow-CAD-Bench tracks. Score, Form, Image, Motion, and pass@1 are
-            higher-is-better; Tokens are lower-is-better. Blue bold values are best within each column.
+            <span class="en">The system is held fixed and only the backbone changes. Most LLMs paired with Workflow-CAD exceed the human baseline (graduate students with professional mechanical-engineering training, two hours per task) by a large margin.</span>
+            <span class="zh">系统保持不变，仅更换骨干模型。大多数 LLM 搭配 Workflow-CAD 后都大幅超越人类基线（受过专业机械工程训练的研究生，每个任务限时两小时）。</span>
           </p>
-          <div class="table-scroll">
-            <table class="benchmark-table">
-              <thead>
-                <tr>
-                  <th rowspan="2">System</th>
-                  <th colspan="4">Text-to-part</th>
-                  <th colspan="4">Three-view-to-part</th>
-                  <th colspan="4">Assembly</th>
-                </tr>
-                <tr>
-                  <th>Score</th>
-                  <th>Form</th>
-                  <th>pass@1</th>
-                  <th>Tokens</th>
-                  <th>Score</th>
-                  <th>Image</th>
-                  <th>pass@1</th>
-                  <th>Tokens</th>
-                  <th>Score</th>
-                  <th>Motion</th>
-                  <th>pass@1</th>
-                  <th>Tokens</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th>IterCAD <a class="citation" href="#ref-itercad">[23]</a></th>
-                  <td>22.9</td><td>0.22</td><td>0.06</td><td>–</td>
-                  <td>17.9</td><td>13.6</td><td>0.04</td><td>–</td>
-                  <td>–</td><td>–</td><td>–</td><td>–</td>
-                </tr>
-                <tr>
-                  <th>ComAct <a class="citation" href="#ref-comact">[2]</a></th>
-                  <td>33.4</td><td>0.53</td><td>0.12</td><td>272.2k</td>
-                  <td>41.6</td><td>54.1</td><td>0.14</td><td>285.0k</td>
-                  <td>–</td><td>–</td><td>–</td><td>–</td>
-                </tr>
-                <tr>
-                  <th>CADDesigner <a class="citation" href="#ref-caddesigner">[13]</a></th>
-                  <td>96.5</td><td>0.96</td><td>0.85</td><td>228.6k</td>
-                  <td>93.6</td><td>97.0</td><td>0.76</td><td><strong class="best">170.6k</strong></td>
-                  <td>50.6</td><td>36.3</td><td>0.28</td><td>4373.2k</td>
-                </tr>
-                <tr class="workflow-row">
-                  <th>Workflow-CAD</th>
-                  <td><strong class="best">97.1</strong></td><td><strong class="best">0.99</strong></td><td><strong class="best">0.90</strong></td><td><strong class="best">198.0k</strong></td>
-                  <td><strong class="best">95.1</strong></td><td><strong class="best">98.0</strong></td><td><strong class="best">0.80</strong></td><td>196.0k</td>
-                  <td><strong class="best">90.9</strong></td><td><strong class="best">70.7</strong></td><td><strong class="best">0.54</strong></td><td><strong class="best">3030.4k</strong></td>
-                </tr>
-              </tbody>
-            </table>
+
+          <div class="bars" aria-label="Overall pass@1 by backbone">
+            <div class="bar-title"><span class="en">Overall pass@1</span><span class="zh">整体 pass@1</span></div>
+            <div class="bar"><span class="bl">GPT-6-Astra</span><span class="bt"><i style="--v:.97"></i></span><span class="bv">0.97</span></div>
+            <div class="bar"><span class="bl">GPT-5.6-Sol</span><span class="bt"><i style="--v:.88"></i></span><span class="bv">0.88</span></div>
+            <div class="bar"><span class="bl">Claude-Opus-5</span><span class="bt"><i style="--v:.83"></i></span><span class="bv">0.83</span></div>
+            <div class="bar"><span class="bl">Gemini-3.1-Pro</span><span class="bt"><i style="--v:.82"></i></span><span class="bv">0.82</span></div>
+            <div class="bar"><span class="bl">Qwen3.8-Flash-Next</span><span class="bt"><i style="--v:.78"></i></span><span class="bv">0.78</span></div>
+            <div class="bar"><span class="bl">DeepSeek-v4-Pro</span><span class="bt"><i style="--v:.67"></i></span><span class="bv">0.67</span></div>
+            <div class="bar"><span class="bl">GLM-5.3</span><span class="bt"><i style="--v:.65"></i></span><span class="bv">0.65</span></div>
+            <div class="bar"><span class="bl">Kimi-K3</span><span class="bt"><i style="--v:.52"></i></span><span class="bv">0.52</span></div>
+            <div class="bar human"><span class="bl"><span class="en">Human baseline</span><span class="zh">人类基线</span></span><span class="bt"><i style="--v:.45"></i></span><span class="bv">0.45</span></div>
+            <div class="bar"><span class="bl">Qwen3.5-397B-A17B</span><span class="bt"><i style="--v:.20"></i></span><span class="bv">0.20</span></div>
           </div>
-          <p class="table-caption"><strong>Table 6.</strong> Unified results of agentic CAD modeling systems on the three Workflow-CAD-Bench tracks. Overall columns and the empty Atomic API row are omitted.</p>
+
+          <details class="more-table">
+            <summary><span class="en">Show full backbone table</span><span class="zh">展开完整骨干模型表格</span></summary>
+            <div class="table-scroll">
+              <table class="num-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2" class="sys"><span class="en">Backbone</span><span class="zh">骨干模型</span></th>
+                    <th colspan="4" class="grp"><span class="en">Text-to-part</span><span class="zh">文本到零件</span></th>
+                    <th colspan="4" class="grp"><span class="en">Three-view-to-part</span><span class="zh">三视图到零件</span></th>
+                    <th colspan="4" class="grp"><span class="en">Assembly</span><span class="zh">装配</span></th>
+                    <th colspan="3" class="grp"><span class="en">Overall</span><span class="zh">整体</span></th>
+                  </tr>
+                  <tr>
+                    <th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Form</th><th>Tokens</th>
+                    <th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Image</th><th>Tokens</th>
+                    <th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Motion</th><th>Tokens</th>
+                    <th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Tokens</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th class="sys">GPT-6-Astra</th>
+                    <td class="b1">0.97</td><td class="b1">99.4</td><td class="b1">1.00</td><td>248.3k</td>
+                    <td class="b1">1.00</td><td class="b1">100.0</td><td class="b1">100.0</td><td class="b2">122.5k</td>
+                    <td class="b1">0.94</td><td class="b1">99.5</td><td class="b1">95.7</td><td class="b2">1520.1k</td>
+                    <td class="b1">0.97</td><td class="b1">99.6</td><td>534.8k</td></tr>
+                  <tr><th class="sys">GPT-5.6-Sol</th>
+                    <td class="b2">0.94</td><td class="b2">98.1</td><td class="b2">0.99</td><td class="b2">155.8k</td>
+                    <td>0.88</td><td>96.8</td><td>98.0</td><td>146.7k</td>
+                    <td>0.74</td><td>97.2</td><td class="b2">83.7</td><td>1583.0k</td>
+                    <td class="b2">0.88</td><td class="b2">97.6</td><td class="b2">510.3k</td></tr>
+                  <tr><th class="sys">Claude-Opus-5</th>
+                    <td>0.85</td><td>94.8</td><td>0.97</td><td>188.2k</td>
+                    <td class="b2">0.94</td><td class="b2">98.9</td><td class="b2">99.0</td><td>172.3k</td>
+                    <td>0.68</td><td>96.4</td><td>78.6</td><td>2621.3k</td>
+                    <td>0.83</td><td>96.2</td><td>792.5k</td></tr>
+                  <tr><th class="sys">Gemini-3.1-Pro</th>
+                    <td>0.84</td><td>92.9</td><td>0.95</td><td class="b1">88.8k</td>
+                    <td>0.82</td><td>93.3</td><td>97.1</td><td class="b1">84.8k</td>
+                    <td class="b2">0.78</td><td class="b2">98.4</td><td>83.1</td><td class="b1">1181.6k</td>
+                    <td>0.82</td><td>94.4</td><td class="b1">361.0k</td></tr>
+                  <tr><th class="sys">DeepSeek-v4-Pro</th>
+                    <td>0.77</td><td>93.9</td><td>0.98</td><td>221.1k</td>
+                    <td>0.70</td><td>89.8</td><td>96.0</td><td>139.9k</td>
+                    <td>0.44</td><td>76.9</td><td>56.5</td><td>1779.8k</td>
+                    <td>0.67</td><td>88.6</td><td>590.5k</td></tr>
+                  <tr><th class="sys">GLM-5.3</th>
+                    <td>0.75</td><td>91.9</td><td>0.97</td><td>209.9k</td>
+                    <td>0.66</td><td>88.7</td><td>93.6</td><td>160.4k</td>
+                    <td>0.44</td><td>88.3</td><td>61.2</td><td>2278.7k</td>
+                    <td>0.65</td><td>90.2</td><td>714.7k</td></tr>
+                  <tr><th class="sys">Kimi-K3</th>
+                    <td>0.50</td><td>69.2</td><td>0.79</td><td>445.4k</td>
+                    <td>0.62</td><td>82.1</td><td>85.4</td><td>289.0k</td>
+                    <td>0.46</td><td>89.9</td><td>58.8</td><td>2523.5k</td>
+                    <td>0.52</td><td>77.6</td><td>925.8k</td></tr>
+                  <tr class="human"><th class="sys"><span class="en">Human baseline</span><span class="zh">人类基线</span></th>
+                    <td>0.56</td><td>78.5</td><td class="b1">1.00</td><td>–</td>
+                    <td>0.44</td><td>76.2</td><td>78.8</td><td>–</td>
+                    <td>0.22</td><td>70.2</td><td>43.2</td><td>–</td>
+                    <td>0.45</td><td>75.9</td><td>–</td></tr>
+                  <tr><th class="sys">Qwen3.5-397B-A17B</th>
+                    <td>0.23</td><td>45.2</td><td>0.83</td><td>215.7k</td>
+                    <td>0.20</td><td>41.0</td><td>78.0</td><td>186.2k</td>
+                    <td>0.14</td><td>38.4</td><td>19.2</td><td>1578.0k</td>
+                    <td>0.20</td><td>42.5</td><td>548.9k</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </article>
 
-        <aside class="references" aria-labelledby="references-title">
-          <h3 id="references-title">Baseline references</h3>
+        <div class="two-col">
+          <!-- Ablation -->
+          <article class="result-table reveal">
+            <h3><span class="en">Ablation of workflow components</span><span class="zh">工作流组件消融</span></h3>
+            <p class="table-description">
+              <span class="en">Leave-one-out on the 50 three-view-to-part tasks (Qwen3.8-Flash-Next). Each removed component maps to a design principle.</span>
+              <span class="zh">在 50 个三视图到零件任务上逐项移除（Qwen3.8-Flash-Next），每个被移除的组件对应一条设计原则。</span>
+            </p>
+            <div class="table-scroll">
+              <table class="num-table compact">
+                <thead><tr><th class="sys"><span class="en">Variant</span><span class="zh">变体</span></th><th>Pass@1</th><th><span class="en">Score</span><span class="zh">得分</span></th><th>Image</th><th>Tokens</th></tr></thead>
+                <tbody>
+                  <tr class="ours"><th class="sys"><span class="en">Workflow (full)</span><span class="zh">完整工作流</span></th><td>0.84</td><td>96.4</td><td>97.6</td><td>136.7k</td></tr>
+                  <tr><th class="sys">− <span class="en">canonical (u, v) frames</span><span class="zh">规范 (u, v) 坐标</span></th><td>0.64 <em class="drop">−0.20</em></td><td>86.4</td><td>91.6</td><td>410.6k</td></tr>
+                  <tr><th class="sys">− <span class="en">semantic face references</span><span class="zh">语义面引用</span></th><td>0.70 <em class="drop">−0.14</em></td><td>91.0</td><td>95.1</td><td>138.9k</td></tr>
+                  <tr><th class="sys">− <span class="en">profile pre-checks</span><span class="zh">轮廓预检查</span></th><td>0.76 <em class="drop">−0.08</em></td><td>92.1</td><td>94.6</td><td>128.4k</td></tr>
+                  <tr><th class="sys">− <span class="en">post-check &amp; rollback</span><span class="zh">后检查与回滚</span></th><td>0.80 <em class="drop">−0.04</em></td><td>92.1</td><td>94.4</td><td>137.4k</td></tr>
+                  <tr><th class="sys">− <span class="en">native visual inspection</span><span class="zh">原生视觉检查</span></th><td>0.80 <em class="drop">−0.04</em></td><td>91.7</td><td>94.7</td><td>114.5k</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Text2CAD -->
+          <article class="result-table reveal">
+            <h3><span class="en">Text2CAD test set</span><span class="zh">Text2CAD 测试集</span></h3>
+            <p class="table-description">
+              <span class="en">200 cases from Text2CAD / DeepCAD with abstract-level prompts. A prompt-agnostic unit cube calibrates the metrics; “&gt; Cube” counts cases whose IoU beats it.</span>
+              <span class="zh">来自 Text2CAD / DeepCAD 的 200 个案例，使用抽象级描述作为提示。以与提示无关的单位立方体作为指标校准；“&gt; Cube”为 IoU 超过该基线的案例数。</span>
+            </p>
+            <div class="table-scroll">
+              <table class="num-table compact">
+                <thead><tr><th class="sys"><span class="en">System</span><span class="zh">系统</span></th><th>Succ.↑</th><th>IoU↑</th><th>CD×10³↓</th><th>HD↓</th><th>&gt; Cube↑</th></tr></thead>
+                <tbody>
+                  <tr class="human"><th class="sys"><span class="en">Cube baseline</span><span class="zh">立方体基线</span></th><td class="b1">100%</td><td>0.127</td><td>157.6</td><td>0.512</td><td>–</td></tr>
+                  <tr><th class="sys">Multi-Agent-CAD</th><td>58.5%</td><td>0.119</td><td>44.3</td><td class="b1">0.308</td><td>79</td></tr>
+                  <tr><th class="sys">text-to-cad</th><td>90.0%</td><td>0.172</td><td>44.1</td><td>0.316</td><td>132</td></tr>
+                  <tr><th class="sys">Atomic API</th><td>94.5%</td><td>0.173</td><td>47.6</td><td>0.327</td><td>142</td></tr>
+                  <tr><th class="sys">CADDesigner</th><td class="b1">100%</td><td>0.185</td><td class="b1">43.1</td><td>0.318</td><td>154</td></tr>
+                  <tr class="ours"><th class="sys">Workflow-CAD</th><td class="b1">100%</td><td class="b1">0.186</td><td>44.2</td><td>0.320</td><td class="b1">156</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <aside class="references">
+          <h3><span class="en">Baselines</span><span class="zh">基线方法</span></h3>
           <ol>
-            <li id="ref-comact">Ai et al. <em>ComAct: Reframing Professional Software Manipulation via COM-as-Action Paradigm</em>, 2026. [2]</li>
-            <li id="ref-cadworld">Dong et al. <em>CADWorld: Computer-Use Benchmark for Long-Horizon Computer-Aided Design</em>, 2026. [11]</li>
-            <li id="ref-caddesigner">Fan et al. <em>CADDesigner: Conceptual CAD Model Generation with a General-Purpose Agent</em>, 2025. [13]</li>
-            <li id="ref-itercad">Hu et al. <em>IterCAD: An Iterative Multimodal Agent for Visually-Grounded CAD Generation and Editing</em>, 2026. [23]</li>
-            <li id="ref-text2cad">Khan et al. <em>Text2CAD: Generating Sequential CAD Designs from Beginner-to-Expert Level Text Prompts</em>, NeurIPS 2024. [32]</li>
-            <li id="ref-guieda">Li et al. <em>Using GUI Agent for Electronic Design Automation</em>, 2025. [37]</li>
-            <li id="ref-cadrecode">Rukhovich et al. <em>CAD-Recode: Reverse Engineering CAD Code from Point Clouds</em>, 2024. [50]</li>
+            <li id="ref-texttocad">J. Fitzgerald. <em>text-to-cad: A library of agent skills for CAD, CAE and CAM</em>, 2026.</li>
+            <li id="ref-mac">G. Qu and X. Zou. <em>MAC (Multi-Agent CAD): A Decoupled Multi-Agent Framework for Text-to-CAD Generation</em>, 2026.</li>
+            <li id="ref-itercad">T. Hu et al. <em>IterCAD: An Iterative Multimodal Agent for Visually-Grounded CAD Generation and Editing</em>, EMNLP 2026.</li>
+            <li id="ref-comact">J. Ai et al. <em>ComAct: Reframing Professional Software Manipulation via COM-as-Action Paradigm</em>, 2026.</li>
+            <li id="ref-caddesigner">F. Fan et al. <em>CADDesigner: Conceptual CAD Model Generation with a General-Purpose Agent</em>, Computer-Aided Design, 2026.</li>
           </ol>
         </aside>
+      </div>
+    </section>
+
+    <!-- ============ BibTeX ============ -->
+    <section class="section" id="bibtex">
+      <div class="container narrow">
+        <p class="eyebrow"><span class="en">Citation</span><span class="zh">引用</span></p>
+        <h2 class="section-title">BibTeX</h2>
+        <div class="bibtex reveal">
+<pre class="bibtex-empty"><code><span class="en">Coming soon.</span><span class="zh">即将发布。</span></code></pre>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Workflow-CAD</p>
+    <div class="container footer-inner">
+      <div class="footer-logos">
+        <img src="static/images/logos/tsinghua.png" alt="Tsinghua University">
+        <img src="static/images/logos/hunyuan.png" alt="Tencent Hunyuan">
+      </div>
+      <p>&copy; 2026 Workflow-CAD · <a href="https://github.com/workflowcad/Workflow-CAD" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+  <script src="static/js/main.js"></script>
 </body>
 </html>
