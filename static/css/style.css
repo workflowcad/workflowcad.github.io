@@ -219,20 +219,6 @@ figcaption { color: var(--muted); font-size: .95rem; margin-top: 14px; text-alig
   padding: 3px 10px; border-radius: 999px;
 }
 
-.tab-pane { display: none; }
-.tab-pane.active { display: block; }
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.tabs.center { justify-content: center; margin-bottom: 20px; }
-.tab {
-  border: 1px solid var(--line); background: #fff; color: var(--text); cursor: pointer;
-  font: inherit; font-size: .84rem; font-weight: 600; padding: 5px 13px; border-radius: 999px; transition: all .15s;
-}
-.tab:hover { border-color: var(--blue); color: var(--blue); }
-.tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-.dark .tab { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #c4d4e8; }
-.dark .tab:hover { border-color: var(--sky); color: #fff; }
-.dark .tab.active { background: var(--sky); border-color: var(--sky); color: var(--navy-deep); }
-
 /* ---------- Why workflows ---------- */
 .compare-grid { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 18px; }
 .compare-card { border-radius: var(--radius); padding: 22px 24px; border: 1px solid var(--line); background: #fff; }
@@ -301,8 +287,6 @@ figcaption { color: var(--muted); font-size: .95rem; margin-top: 14px; text-alig
 .tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-right: 8px; padding: 2px 8px; border-radius: 6px; color: #b4560f; background: #fff1e6; }
 .tag.asm { color: #1d7a4f; background: #e6f7ee; }
 
-.examples .example-stage figure { margin: 0; }
-.examples img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow-lg); border: 1px solid var(--line); cursor: zoom-in; }
 
 /* ---------- Benchmark ---------- */
 .video-card { margin: 0 auto 56px; max-width: 1040px; }

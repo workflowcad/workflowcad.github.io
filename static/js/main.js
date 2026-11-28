@@ -64,22 +64,6 @@
     autoVideos.forEach(function (v) { vidObs.observe(v); });
   }
 
-  // ---------- Tabs ----------
-  document.querySelectorAll('[data-tabs]').forEach(function (group) {
-    var tabs = group.querySelectorAll('.tab');
-    var panes = group.querySelectorAll('.tab-pane');
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        var key = tab.getAttribute('data-tab');
-        tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
-        panes.forEach(function (p) {
-          var on = p.getAttribute('data-pane') === key;
-          p.classList.toggle('active', on);
-        });
-      });
-    });
-  });
-
   // ---------- Reveal and bars ----------
   var revealTargets = document.querySelectorAll('.reveal, .bars');
   if ('IntersectionObserver' in window) {

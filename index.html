@@ -411,35 +411,6 @@
           <p><span class="tag"><span class="en">Part</span><span class="zh">零件</span></span><span class="en"><code>finish</code> is refused unless exactly one solid body exists.</span><span class="zh">仅当模型恰好包含一个实体时才允许 <code>finish</code>。</span></p>
           <p><span class="tag asm"><span class="en">Assembly</span><span class="zh">装配</span></span><span class="en"><code>finish</code> requires a saved assembly plus passing sampled motion, or a valid prescribed pose with the expected mobility.</span><span class="zh"><code>finish</code> 要求装配体已保存，且通过采样运动检查，或在规定位姿下有效并具有预期自由度。</span></p>
         </div>
-
-        <!-- Qualitative -->
-        <h3 class="sub-title"><span class="en">The agent at work</span><span class="zh">智能体工作过程</span></h3>
-        <div class="examples reveal" data-tabs>
-          <div class="tabs center">
-            <button class="tab active" data-tab="e1"><span class="en">Text → Part</span><span class="zh">文本 → 零件</span></button>
-            <button class="tab" data-tab="e2"><span class="en">Drawing → Part</span><span class="zh">图纸 → 零件</span></button>
-            <button class="tab" data-tab="e3"><span class="en">Gear train</span><span class="zh">齿轮系</span></button>
-            <button class="tab" data-tab="e4"><span class="en">Four-bar linkage</span><span class="zh">四杆机构</span></button>
-          </div>
-          <div class="example-stage">
-            <figure class="tab-pane active" data-pane="e1">
-              <img class="zoomable" src="static/images/paper/eg1.jpg" alt="Text-to-part example: five-spoke wheel rim" loading="lazy">
-              <figcaption><span class="en">The agent constructs a five-spoke wheel rim from a natural-language specification.</span><span class="zh">智能体根据自然语言描述构建五辐轮毂。</span></figcaption>
-            </figure>
-            <figure class="tab-pane" data-pane="e2">
-              <img class="zoomable" src="static/images/paper/eg2.jpg" alt="Drawing-to-part example: bearing block" loading="lazy">
-              <figcaption><span class="en">The agent interprets a dimensioned three-view drawing and reconstructs the bearing block.</span><span class="zh">智能体读懂带尺寸标注的三视图，并重建对应的轴承座。</span></figcaption>
-            </figure>
-            <figure class="tab-pane" data-pane="e3">
-              <img class="zoomable" src="static/images/paper/eg3.jpg" alt="Assembly example: two-stage gear train" loading="lazy">
-              <figcaption><span class="en">The agent builds a two-stage gear train and verifies its motion, gear ratio and collision-free operation.</span><span class="zh">智能体搭建两级齿轮系，并验证其运动、传动比以及无碰撞运行。</span></figcaption>
-            </figure>
-            <figure class="tab-pane" data-pane="e4">
-              <img class="zoomable" src="static/images/paper/eg4.jpg" alt="Assembly example: crank-rocker four-bar linkage" loading="lazy">
-              <figcaption><span class="en">The agent assembles a crank–rocker four-bar linkage and validates its motion over sampled configurations.</span><span class="zh">智能体装配曲柄摇杆四杆机构，并在采样位形上验证其运动。</span></figcaption>
-            </figure>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -452,16 +423,6 @@
           <span class="en">200 tasks across three complementary tracks, from static geometry to functional mechanisms. Every score is computed deterministically from the delivered CAD model alone.</span>
           <span class="zh">三个互补赛道共 200 个任务，从静态几何一直覆盖到功能性机构。所有分数仅依据最终交付的 CAD 模型确定性地计算。</span>
         </p>
-
-        <figure class="video-card reveal">
-          <div class="window">
-            <div class="window-bar"><i></i><i></i><i></i><span>Workflow-CAD-Bench</span></div>
-            <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata" poster="static/images/posters/bench.jpg">
-              <source src="static/videos/bench.mp4" type="video/mp4">
-            </video>
-          </div>
-          <figcaption><span class="en">Representative Workflow-CAD-Bench tasks being modeled in SolidWorks in parallel.</span><span class="zh">在多个 SolidWorks 实例中并行建模的 Workflow-CAD-Bench 代表性任务。</span></figcaption>
-        </figure>
 
         <div class="bench-layout">
           <figure class="taxonomy reveal">
