@@ -290,6 +290,8 @@ figcaption { color: var(--muted); font-size: .95rem; margin-top: 14px; text-alig
 
 /* ---------- Benchmark ---------- */
 .video-card { margin: 0 auto 56px; max-width: 1040px; }
+.video-section { padding-top: 0; }
+.video-section .video-card { margin-bottom: 0; }
 .bench-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
 .taxonomy { margin: 0; position: sticky; top: 90px; }
 .taxonomy img { padding: 14px; border: 1px solid var(--line); }
