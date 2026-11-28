@@ -7,7 +7,7 @@
   <meta name="description" content="Workflow-CAD is a closed-loop agentic CAD modeling system whose action space consists of engineer-level workflows mined from massive feature trees and assembly relations. Workflow-CAD-Bench is a 200-task benchmark spanning text-to-part, three-view reconstruction, and motion-aware assembly.">
   <meta property="og:title" content="Workflow-CAD: Mining and Simulating Engineer Workflows for Agentic CAD Modeling">
   <meta property="og:description" content="Engineer-level workflows for native, editable, and kinematically valid CAD parts and assemblies — plus Workflow-CAD-Bench.">
-  <meta property="og:image" content="https://workflowcad.github.io/static/images/paper/teaser.jpg">
+  <meta property="og:image" content="https://workflowcad.github.io/static/images/posters/bench.jpg">
   <meta property="og:url" content="https://workflowcad.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="static/images/favicon.png">
@@ -63,14 +63,14 @@
       </h1>
 
       <div class="authors">
-        <span class="author">Sunqi Fan<sup>1</sup></span>
+        <span class="author"><a href="https://fansunqi.github.io/" target="_blank" rel="noopener">Sunqi Fan</a><sup>1</sup></span>
         <span class="author">Runqi Yin<sup>1</sup></span>
         <span class="author">Lingshan Chen<sup>1</sup></span>
-        <span class="author">Zhiguang Liu<sup>2</sup></span>
+        <span class="author"><a href="https://liuzhiguang.wordpress.com/" target="_blank" rel="noopener">Zhiguang Liu</a><sup>2</sup></span>
         <span class="author-break" aria-hidden="true"></span>
-        <span class="author">Yongming Rao<sup>2</sup></span>
-        <span class="author">Qun-Ce Xu<sup>1</sup></span>
-        <span class="author">Shi-Min Hu<sup>1</sup></span>
+        <span class="author"><a href="https://raoyongming.github.io/" target="_blank" rel="noopener">Yongming Rao</a><sup>2</sup></span>
+        <span class="author"><a href="https://www.cs.tsinghua.edu.cn/csen/info/1308/4581.htm" target="_blank" rel="noopener">Qun-Ce Xu</a><sup>1</sup></span>
+        <span class="author"><a href="https://cg.cs.tsinghua.edu.cn/#people.htm#shimin.htm" target="_blank" rel="noopener">Shi-Min Hu</a><sup>1</sup></span>
       </div>
 
       <div class="affiliations">
@@ -103,16 +103,16 @@
         </a>
       </div>
 
-      <figure class="hero-video reveal" id="video">
+      <figure class="hero-video reveal">
         <div class="window">
-          <div class="window-bar"><i></i><i></i><i></i><span>Workflow-CAD · SolidWorks</span></div>
-          <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata" poster="static/images/posters/system.jpg">
-            <source src="static/videos/system.mp4" type="video/mp4">
+          <div class="window-bar"><i></i><i></i><i></i><span>Workflow-CAD-Bench · SolidWorks</span></div>
+          <video autoplay muted loop controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="auto" poster="static/images/posters/bench.jpg">
+            <source src="static/videos/bench.mp4" type="video/mp4">
           </video>
         </div>
         <figcaption>
-          <span class="en">The Workflow-CAD agent operating native SolidWorks end-to-end: text-to-part generation, reconstruction from three-view drawings, and assemblies whose motion is verified before completion.</span>
-          <span class="zh">Workflow-CAD 智能体端到端操作原生 SolidWorks：从文本生成零件、从三视图重建零件，并在完成前验证装配体的运动。</span>
+          <span class="en">Native SolidWorks models created <strong>fully autonomously</strong> by Workflow-CAD. Every model keeps an editable parametric feature tree.</span>
+          <span class="zh">由 Workflow-CAD <strong>完全自主</strong>创建的原生 SolidWorks 模型，每个模型都保留可编辑的参数化特征树。</span>
         </figcaption>
       </figure>
     </div>
@@ -120,36 +120,21 @@
 
   <main>
 
-    <!-- ============ Key numbers ============ -->
-    <section class="stats-band">
-      <div class="container stats">
-        <div class="stat reveal">
-          <div class="stat-num"><span data-count="0.78" data-decimals="2">0.78</span></div>
-          <div class="stat-label"><span class="en">overall pass@1, best among agentic CAD systems</span><span class="zh">整体 pass@1，智能体 CAD 系统中最佳</span></div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num">+<span data-count="22">22</span><small>pp</small></div>
-          <div class="stat-label"><span class="en">assembly pass@1 over CADDesigner</span><span class="zh">装配赛道 pass@1 超越 CADDesigner</span></div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num">&minus;<span data-count="37">37</span><small>%</small></div>
-          <div class="stat-label"><span class="en">tokens per task vs. CADDesigner</span><span class="zh">单任务 token 消耗（对比 CADDesigner）</span></div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num"><span data-count="0.97" data-decimals="2">0.97</span></div>
-          <div class="stat-label"><span class="en">overall pass@1 with GPT-6-Astra; humans reach 0.45</span><span class="zh">搭配 GPT-6-Astra 的整体 pass@1；人类为 0.45</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Teaser ============ -->
-    <section class="section">
+    <!-- ============ System video ============ -->
+    <section class="section" id="video">
       <div class="container">
-        <figure class="teaser reveal">
-          <img class="zoomable" src="static/images/paper/teaser.jpg" alt="Grid of native CAD models created autonomously by Workflow-CAD" loading="lazy">
+        <p class="eyebrow"><span class="en">Video</span><span class="zh">视频</span></p>
+        <h2 class="section-title"><span class="en">Workflow-CAD in action</span><span class="zh">Workflow-CAD 实际运行</span></h2>
+        <figure class="video-card reveal">
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i><span>Workflow-CAD · SolidWorks</span></div>
+            <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" playsinline preload="metadata" poster="static/images/posters/system.jpg">
+              <source src="static/videos/system.mp4" type="video/mp4">
+            </video>
+          </div>
           <figcaption>
-            <span class="en">Native SolidWorks models created <strong>fully autonomously</strong> by Workflow-CAD. Every model keeps an editable parametric feature tree.</span>
-            <span class="zh">由 Workflow-CAD <strong>完全自主</strong>创建的原生 SolidWorks 模型，每个模型都保留可编辑的参数化特征树。</span>
+            <span class="en">The Workflow-CAD agent operating native SolidWorks end-to-end: text-to-part generation, reconstruction from three-view drawings, and assemblies whose motion is verified before completion.</span>
+            <span class="zh">Workflow-CAD 智能体端到端操作原生 SolidWorks：从文本生成零件、从三视图重建零件，并在完成前验证装配体的运动。</span>
           </figcaption>
         </figure>
       </div>
@@ -202,113 +187,103 @@
           <span class="zh">以下多零件机械均通过 Workflow-CAD 的 SolidWorks 插件建模：每个零部件都是原生零件，每个连接都是原生配合，完成后的机构会被驱动以检验其运动是否合理。</span>
         </p>
 
-        <div class="showcase-grid">
+        <div class="showcase-list">
 
-          <!-- Beam pumping unit -->
-          <article class="mech-card wide reveal" data-tabs>
-            <div class="mech-stage">
-              <video class="tab-pane active" data-pane="motion" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/pumpjack_motion.jpg">
+          <article class="mech reveal">
+            <div class="mech-info">
+              <h3><span class="en">Beam Pumping Unit</span><span class="zh">游梁式抽油机</span></h3>
+              <p><span class="en">Motor, belt sheaves, gear reducer, crank, pitman, walking beam and horsehead form one closed transmission chain, driven from the motor to the polished rod.</span><span class="zh">电机、皮带轮、齿轮减速器、曲柄、连杆、游梁与驴头构成一条闭合传动链，由电机一路驱动至光杆。</span></p>
+            </div>
+            <div class="media-grid">
+            <figure class="tile">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/pumpjack_motion.jpg">
                 <source src="static/videos/solidworks_demo/pumpjack_motion.mp4" type="video/mp4">
               </video>
-              <video class="tab-pane" data-pane="orbit" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/pumpjack_orbit.jpg">
+              <figcaption class="badge"><span class="en">Motion</span><span class="zh">运动</span></figcaption>
+            </figure>
+            <figure class="tile">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/pumpjack_orbit.jpg">
                 <source src="static/videos/solidworks_demo/pumpjack_orbit360.mp4" type="video/mp4">
               </video>
-              <video class="tab-pane" data-pane="build" muted loop playsinline preload="none" controls disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/pumpjack_build.jpg">
+              <figcaption class="badge"><span class="en">360° view</span><span class="zh">360° 环视</span></figcaption>
+            </figure>
+            <figure class="tile">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" controls poster="static/images/posters/pumpjack_build.jpg">
                 <source src="static/videos/solidworks_demo/pumpjack_build_30x.mp4" type="video/mp4">
               </video>
-              <img class="tab-pane zoomable" data-pane="shot" src="static/images/showcase/pumpjack_plugin.png" alt="Beam pumping unit in SolidWorks with the Workflow-CAD add-in" loading="lazy">
-            </div>
-            <div class="mech-body">
-              <div class="mech-head">
-                <h3><span class="en">Beam Pumping Unit</span><span class="zh">游梁式抽油机</span></h3>
-                <div class="tabs">
-                  <button class="tab active" data-tab="motion"><span class="en">Motion</span><span class="zh">运动</span></button>
-                  <button class="tab" data-tab="orbit">360°</button>
-                  <button class="tab" data-tab="build"><span class="en">Build · 30×</span><span class="zh">构建 · 30×</span></button>
-                  <button class="tab" data-tab="shot"><span class="en">Add-in</span><span class="zh">插件界面</span></button>
-                </div>
-              </div>
-              <p>
-                <span class="en">Motor, belt sheaves, gear reducer, crank, pitman, walking beam and horsehead form one closed transmission chain, driven from the motor to the polished rod.</span>
-                <span class="zh">电机、皮带轮、齿轮减速器、曲柄、连杆、游梁与驴头构成一条闭合传动链，由电机一路驱动至光杆。</span>
-              </p>
+              <figcaption class="badge"><span class="en">Agent build · 30×</span><span class="zh">智能体构建 · 30×</span></figcaption>
+            </figure>
+            <figure class="tile">
+              <img class="zoomable" src="static/images/showcase/pumpjack_plugin.png" alt="Beam pumping unit in SolidWorks with the Workflow-CAD add-in" loading="lazy">
+              <figcaption class="badge"><span class="en">Workflow-CAD add-in</span><span class="zh">Workflow-CAD 插件界面</span></figcaption>
+            </figure>
             </div>
           </article>
 
-          <!-- SCARA robot -->
-          <article class="mech-card reveal" data-tabs>
-            <div class="mech-stage">
-              <video class="tab-pane active" data-pane="motion" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/scara_motion.jpg">
+          <article class="mech reveal">
+            <div class="mech-info">
+              <h3><span class="en">SCARA Robot Cell</span><span class="zh">SCARA 机器人工作站</span></h3>
+              <p><span class="en">An articulated SCARA arm with its column, links and quill, assembled on a workbench and swept through its working poses.</span><span class="zh">带立柱、大小臂与升降轴的 SCARA 机械臂，装配在工作台上，并遍历其工作姿态。</span></p>
+            </div>
+            <div class="media-grid">
+            <figure class="tile">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/scara_motion.jpg">
                 <source src="static/videos/solidworks_demo/scara_motion_1.5x.mp4" type="video/mp4">
               </video>
-              <video class="tab-pane" data-pane="orbit" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/scara_orbit.jpg">
+              <figcaption class="badge"><span class="en">Motion · 1.5×</span><span class="zh">运动 · 1.5×</span></figcaption>
+            </figure>
+            <figure class="tile">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/scara_orbit.jpg">
                 <source src="static/videos/solidworks_demo/scara_orbit360.mp4" type="video/mp4">
               </video>
-              <video class="tab-pane" data-pane="build" muted loop playsinline preload="none" controls disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/scara_build.jpg">
+              <figcaption class="badge"><span class="en">360° view</span><span class="zh">360° 环视</span></figcaption>
+            </figure>
+            <figure class="tile full">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" controls poster="static/images/posters/scara_build.jpg">
                 <source src="static/videos/solidworks_demo/scara_build_20x.mp4" type="video/mp4">
               </video>
-            </div>
-            <div class="mech-body">
-              <div class="mech-head">
-                <h3><span class="en">SCARA Robot Cell</span><span class="zh">SCARA 机器人工作站</span></h3>
-                <div class="tabs">
-                  <button class="tab active" data-tab="motion"><span class="en">Motion · 1.5×</span><span class="zh">运动 · 1.5×</span></button>
-                  <button class="tab" data-tab="orbit">360°</button>
-                  <button class="tab" data-tab="build"><span class="en">Build · 20×</span><span class="zh">构建 · 20×</span></button>
-                </div>
-              </div>
-              <p>
-                <span class="en">An articulated SCARA arm with its column, links and quill, assembled on a workbench and swept through its working poses.</span>
-                <span class="zh">带立柱、大小臂与升降轴的 SCARA 机械臂，装配在工作台上，并遍历其工作姿态。</span>
-              </p>
+              <figcaption class="badge"><span class="en">Agent build · 20×</span><span class="zh">智能体构建 · 20×</span></figcaption>
+            </figure>
             </div>
           </article>
 
-          <!-- Sewing machine -->
-          <article class="mech-card reveal" data-tabs>
-            <div class="mech-stage">
-              <video class="tab-pane active" data-pane="motion" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/sewing_motion.jpg">
+          <article class="mech reveal">
+            <div class="mech-info">
+              <h3><span class="en">Sewing Machine</span><span class="zh">缝纫机</span></h3>
+              <p><span class="en">Handwheel, belt drive, needle bar and an under-table gear train: several coupled transmission chains in one assembly.</span><span class="zh">手轮、皮带传动、针杆与台下齿轮系：多条相互耦合的传动链集成于同一装配体中。</span></p>
+            </div>
+            <div class="media-grid">
+            <figure class="tile">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/sewing_motion.jpg">
                 <source src="static/videos/solidworks_demo/sewing_motion.mp4" type="video/mp4">
               </video>
-              <video class="tab-pane" data-pane="orbit" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/sewing_orbit.jpg">
+              <figcaption class="badge"><span class="en">Motion</span><span class="zh">运动</span></figcaption>
+            </figure>
+            <figure class="tile">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/sewing_orbit.jpg">
                 <source src="static/videos/solidworks_demo/sewing_orbit360.mp4" type="video/mp4">
               </video>
-              <img class="tab-pane zoomable" data-pane="shot" src="static/images/showcase/sewing_plugin.png" alt="Sewing machine in SolidWorks with the Workflow-CAD add-in" loading="lazy">
-            </div>
-            <div class="mech-body">
-              <div class="mech-head">
-                <h3><span class="en">Sewing Machine</span><span class="zh">缝纫机</span></h3>
-                <div class="tabs">
-                  <button class="tab active" data-tab="motion"><span class="en">Motion</span><span class="zh">运动</span></button>
-                  <button class="tab" data-tab="orbit">360°</button>
-                  <button class="tab" data-tab="shot"><span class="en">Add-in</span><span class="zh">插件界面</span></button>
-                </div>
-              </div>
-              <p>
-                <span class="en">Handwheel, belt drive, needle bar and an under-table gear train: several coupled transmission chains in one assembly.</span>
-                <span class="zh">手轮、皮带传动、针杆与台下齿轮系：多条相互耦合的传动链集成于同一装配体中。</span>
-              </p>
+              <figcaption class="badge"><span class="en">360° view</span><span class="zh">360° 环视</span></figcaption>
+            </figure>
+            <figure class="tile full">
+              <img class="zoomable" src="static/images/showcase/sewing_plugin.png" alt="Sewing machine in SolidWorks with the Workflow-CAD add-in" loading="lazy">
+              <figcaption class="badge"><span class="en">Workflow-CAD add-in</span><span class="zh">Workflow-CAD 插件界面</span></figcaption>
+            </figure>
             </div>
           </article>
 
-          <!-- Mechanical keyboard -->
-          <article class="mech-card wide reveal" data-tabs>
-            <div class="mech-stage">
-              <video class="tab-pane active" data-pane="build" muted loop playsinline preload="none" controls disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" poster="static/images/posters/keyboard_build.jpg">
+          <article class="mech reveal">
+            <div class="mech-info">
+              <h3><span class="en">Mini Mechanical Keyboard</span><span class="zh">迷你机械键盘</span></h3>
+              <p><span class="en">A live session in the add-in: the user states the design in plain language, and the agent plans, calls workflows, inspects the model and repairs it step by step until the keyboard is complete.</span><span class="zh">插件中的一次完整会话：用户用自然语言描述设计，智能体逐步规划、调用工作流、检查模型并修正，直至键盘建模完成。</span></p>
+            </div>
+            <div class="media-grid">
+            <figure class="tile full">
+              <video class="autoplay" muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" oncontextmenu="return false;" controls poster="static/images/posters/keyboard_build.jpg">
                 <source src="static/videos/solidworks_demo/keyboard_build.mp4" type="video/mp4">
               </video>
-            </div>
-            <div class="mech-body">
-              <div class="mech-head">
-                <h3><span class="en">Mini Mechanical Keyboard</span><span class="zh">迷你机械键盘</span></h3>
-                <div class="tabs">
-                  <button class="tab active" data-tab="build"><span class="en">Build</span><span class="zh">构建过程</span></button>
-                </div>
-              </div>
-              <p>
-                <span class="en">A live session in the add-in: the user states the design in plain language, and the agent plans, calls workflows, inspects the model and repairs it step by step until the keyboard is complete.</span>
-                <span class="zh">插件中的一次完整会话：用户用自然语言描述设计，智能体逐步规划、调用工作流、检查模型并修正，直至键盘建模完成。</span>
-              </p>
+              <figcaption class="badge"><span class="en">Agent build</span><span class="zh">智能体构建过程</span></figcaption>
+            </figure>
             </div>
           </article>
 

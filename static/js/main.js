@@ -47,33 +47,21 @@
   }
 
   // ---------- Autoplaying showcase videos ----------
-  // Short motion / 360° loops play while their card is on screen. Long build
-  // recordings (the ones with controls) wait for an explicit play or tab click.
+  // Every showcase video plays (muted) while it is on screen and pauses when it
+  // scrolls away, so nothing downloads until the reader gets there.
   function playSafe(v) {
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
   }
-  function activeVideo(card) {
-    var pane = card.querySelector('.mech-stage > .tab-pane.active');
-    return pane && pane.tagName === 'VIDEO' && !pane.hasAttribute('controls') ? pane : null;
-  }
-  var showcaseCards = Array.prototype.slice.call(document.querySelectorAll('.mech-card'));
-  var visibleCards = new Set();
+  var autoVideos = document.querySelectorAll('video.autoplay');
   if ('IntersectionObserver' in window) {
     var vidObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var card = e.target;
-        if (e.isIntersecting) {
-          visibleCards.add(card);
-          var v = activeVideo(card);
-          if (v) playSafe(v);
-        } else {
-          visibleCards.delete(card);
-          card.querySelectorAll('video').forEach(function (v) { v.pause(); });
-        }
+        if (e.isIntersecting) playSafe(e.target);
+        else e.target.pause();
       });
-    }, { threshold: 0.35 });
-    showcaseCards.forEach(function (c) { vidObs.observe(c); });
+    }, { threshold: 0.3 });
+    autoVideos.forEach(function (v) { vidObs.observe(v); });
   }
 
   // ---------- Tabs ----------
@@ -87,37 +75,18 @@
         panes.forEach(function (p) {
           var on = p.getAttribute('data-pane') === key;
           p.classList.toggle('active', on);
-          if (p.tagName === 'VIDEO') {
-            if (on) { p.currentTime = 0; playSafe(p); }
-            else p.pause();
-          }
         });
       });
     });
   });
 
-  // ---------- Reveal, bars and counters ----------
-  function countUp(el) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    var start = null, dur = 1200;
-    function step(ts) {
-      if (start === null) start = ts;
-      var t = Math.min(1, (ts - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = (target * eased).toFixed(dec);
-      if (t < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---------- Reveal and bars ----------
   var revealTargets = document.querySelectorAll('.reveal, .bars');
   if ('IntersectionObserver' in window) {
     var revObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.classList.add('visible');
-        if (!reduced) e.target.querySelectorAll('[data-count]').forEach(countUp);
         revObs.unobserve(e.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
