@@ -404,7 +404,8 @@ td.b2 { color: var(--second); font-weight: 700; }
 .bibtex { position: relative; }
 .bibtex pre {
   margin: 0; background: #0d1726; color: #d5e2f2; border-radius: var(--radius); padding: 24px 26px;
-  overflow-x: auto; font-size: .88rem; line-height: 1.6; box-shadow: var(--shadow);
+  overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-size: .88rem; line-height: 1.6; box-shadow: var(--shadow);
 }
 .bibtex pre.bibtex-empty { text-align: center; color: #8ea3bd; padding: 36px 26px; }
 .copy-btn {
