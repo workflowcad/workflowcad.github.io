@@ -110,5 +110,26 @@
   });
   function closeBox() { box.hidden = true; boxImg.removeAttribute('src'); }
   box.addEventListener('click', closeBox);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) closeBox(); });
+
+  // ---------- WeChat group modal ----------
+  var wechatModal = document.getElementById('wechat-modal');
+  function openWechat() { if (wechatModal) wechatModal.hidden = false; }
+  function closeWechat() { if (wechatModal) wechatModal.hidden = true; }
+  document.querySelectorAll('[data-open-wechat]').forEach(function (btn) {
+    btn.addEventListener('click', openWechat);
+  });
+  document.querySelectorAll('[data-close-wechat]').forEach(function (btn) {
+    btn.addEventListener('click', closeWechat);
+  });
+  if (wechatModal) {
+    wechatModal.addEventListener('click', function (e) {
+      if (e.target === wechatModal) closeWechat();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (wechatModal && !wechatModal.hidden) closeWechat();
+    else if (!box.hidden) closeBox();
+  });
 })();

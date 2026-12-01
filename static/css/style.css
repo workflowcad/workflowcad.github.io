@@ -124,8 +124,8 @@ html[data-lang="zh"] body { line-height: 1.8; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 48px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 20px; border-radius: 999px;
-  background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem;
+  padding: 10px 20px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--ink); color: #fff; text-decoration: none; font: inherit; font-weight: 600; font-size: .95rem;
   box-shadow: 0 6px 18px rgba(20, 34, 53, .18);
   transition: transform .15s ease, box-shadow .15s ease, background .15s;
 }
@@ -430,6 +430,28 @@ td.b2 { color: var(--second); font-weight: 700; }
 .lightbox img { max-width: 100%; max-height: 94vh; border-radius: 10px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
 img.zoomable { cursor: zoom-in; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- WeChat modal ---------- */
+.wechat-modal {
+  position: fixed; inset: 0; z-index: 110; background: rgba(5, 14, 28, .72);
+  display: grid; place-items: center; padding: 24px; animation: fade .2s ease;
+}
+.wechat-modal[hidden] { display: none; }
+.wechat-dialog {
+  position: relative; width: min(420px, 100%); background: #fff; border-radius: 18px;
+  padding: 28px 28px 24px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.wechat-dialog h3 { margin: 0 0 8px; color: var(--ink); font-size: 1.25rem; font-weight: 800; }
+.wechat-dialog p { margin: 0 0 18px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.wechat-dialog img {
+  width: min(320px, 100%); height: auto; border-radius: 12px; border: 1px solid var(--line);
+  background: #fff; display: block; margin: 0 auto;
+}
+.wechat-close {
+  position: absolute; top: 10px; right: 12px; border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 4px 8px;
+}
+.wechat-close:hover { color: var(--ink); }
 
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }

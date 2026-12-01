@@ -94,6 +94,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           PDF
         </a>
+        <button class="btn" type="button" data-open-wechat>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.5 4C5.9 4 3 6.5 3 9.6c0 1.8.9 3.3 2.4 4.4L5 16.2l2.3-1.1c.7.2 1.4.3 2.2.3h.2c-.1-.4-.2-.8-.2-1.2 0-3.1 2.9-5.6 6.5-5.6.3 0 .6 0 .9.1C16.2 5.8 13.1 4 9.5 4zm-2.2 3.2c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zm4.4 0c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zM15.5 9.5c-2.9 0-5.3 2-5.3 4.5S12.6 18.5 15.5 18.5c.5 0 1.1-.1 1.6-.2l1.8.9-.4-1.6c1.1-.8 1.8-2 1.8-3.3 0-2.5-2.4-4.5-5.3-4.5zm-1.8 3.1c.3 0 .6.3.6.6s-.3.6-.6.6-.6-.3-.6-.6.3-.6.6-.6zm3.5 0c.3 0 .6.3.6.6s-.3.6-.6.6-.6-.3-.6-.6.3-.6.6-.6z"/></svg>
+          <span class="en">WeChat</span><span class="zh">微信群</span>
+        </button>
         <a class="btn" href="https://huggingface.co/papers/2611.38444" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.2c.5-.8 1.3-.8 1.8 0M13.7 10.2c.5-.8 1.3-.8 1.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 14.3c.9 1.6 2.1 2.4 3.5 2.4s2.6-.8 3.5-2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           HF Daily Paper
@@ -746,6 +750,18 @@
   </footer>
 
   <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+  <div class="wechat-modal" id="wechat-modal" hidden>
+    <div class="wechat-dialog" role="dialog" aria-modal="true" aria-labelledby="wechat-title">
+      <button class="wechat-close" type="button" data-close-wechat aria-label="Close">×</button>
+      <h3 id="wechat-title"><span class="en">Join the WeChat group</span><span class="zh">加入微信群聊</span></h3>
+      <p>
+        <span class="en">Interested in Workflow-CAD? Scan the QR code to join our WeChat community.</span>
+        <span class="zh">对 Workflow-CAD 感兴趣？欢迎扫码加入微信社区群聊。</span>
+      </p>
+      <img src="static/images/wechat_group/wechat_group.jpg" alt="Workflow-CAD WeChat group QR code">
+    </div>
+  </div>
 
   <script src="static/js/main.js"></script>
 </body>
