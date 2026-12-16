@@ -36,6 +36,7 @@
       </a>
       <div class="nav-links">
         <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
+        <a href="#addin"><span class="en">Add-in</span><span class="zh">插件下载</span></a>
         <a href="#showcase"><span class="en">Showcase</span><span class="zh">案例展示</span></a>
         <a href="#method"><span class="en">Method</span><span class="zh">方法</span></a>
         <a href="#benchmark"><span class="en">Benchmark</span><span class="zh">基准</span></a>
@@ -86,6 +87,11 @@
       </div>
 
       <div class="hero-links">
+        <a class="btn btn-primary" href="#addin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="en">SolidWorks Add-in</span><span class="zh">SolidWorks 插件下载</span>
+          <span class="btn-badge">v1.0</span>
+        </a>
         <a class="btn" href="https://arxiv.org/abs/2611.38444" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
           arXiv
@@ -119,11 +125,11 @@
       <section class="news" id="news" aria-labelledby="news-title">
         <h2 class="news-title" id="news-title"><span class="en">News</span><span class="zh">最新动态</span></h2>
         <ul class="news-list">
-          <li class="todo">
-            <span class="news-date">TODO</span>
+          <li class="featured">
+            <span class="news-date">2026.12.16</span>
             <p>
-              <span class="en">We will soon release the Workflow-CAD SolidWorks add-in.</span>
-              <span class="zh">我们即将发布 Workflow-CAD SolidWorks 插件。</span>
+              <span class="en"><b>Workflow-CAD SolidWorks Add-in v1.0.0</b> is now released! One-click Windows installer (no Python or VS setup required) — <a href="#addin">Download &amp; Quick Start</a> · <a href="https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0" target="_blank" rel="noopener">GitHub Release</a>.</span>
+              <span class="zh"><b>Workflow-CAD SolidWorks 插件 v1.0.0</b> 正式发布！单文件一键安装（无需配置 Python 或 VS 开发环境）— <a href="#addin">下载与快速上手</a> · <a href="https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0" target="_blank" rel="noopener">GitHub Release</a>。</span>
             </p>
           </li>
           <li>
@@ -175,6 +181,74 @@
             <span class="zh">Workflow-CAD 智能体端到端操作原生 SolidWorks：从文本生成零件、从三视图重建零件，并在完成前验证装配体的运动。</span>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- ============ SolidWorks Add-in Release ============ -->
+    <section class="section addin-section" id="addin">
+      <div class="container">
+        <p class="eyebrow"><span class="en">SolidWorks Add-in · Now Available</span><span class="zh">SolidWorks 插件 · 正式发布</span></p>
+        <h2 class="section-title">
+          <span class="en">Try Workflow-CAD directly inside SolidWorks</span>
+          <span class="zh">在 SolidWorks 中一键安装、开箱即用</span>
+        </h2>
+        <p class="section-lead">
+          <span class="en">No Python, Visual Studio, or command-line setup required. Install the self-contained add-in, connect any OpenAI-compatible LLM API, and build, edit, or assemble native parametric models right in the SolidWorks Task Pane.</span>
+          <span class="zh">无需安装 Python、Visual Studio 或配置开发环境。一键安装自包含插件并连接任意 OpenAI 兼容大模型 API，即可在 SolidWorks 右侧任务窗格中直接完成自然语言建模、连续修改与机构装配。</span>
+        </p>
+
+        <div class="addin-card reveal">
+          <div class="addin-body">
+            <div class="addin-meta">
+              <span class="addin-pill">v1.0.0 · addin-v1.0.0</span>
+              <span class="addin-req"><span class="en">Windows 10/11 x64 · SolidWorks 2025 · No admin required</span><span class="zh">Windows 10/11 x64 · SolidWorks 2025 · 免管理员安装</span></span>
+            </div>
+
+            <ul class="addin-features">
+              <li><span class="en"><b>One-click Setup.exe (63.1 MB):</b> per-user install by default, bundles Python runtime &amp; WebView2 bootstrapper, clean uninstall via Windows Settings.</span><span class="zh"><b>单文件一键安装（63.1 MB）：</b>默认当前用户安装无需管理员权限，自带 Python 运行时与 WebView2 检测安装，支持在 Windows 设置中干净卸载。</span></li>
+              <li><span class="en"><b>Multi-modal CAD workflows:</b> natural language parts, multi-turn editing with auto-backup undo, SolidWorks sketch / DXF / hand-sketch photo modeling, and moving mechanism assemblies.</span><span class="zh"><b>全流程多模态建模：</b>支持自然语言建零件、多轮修改与一键撤销/历史版本、SolidWorks 草图 / DXF / 手绘照片建模，以及一句话生成可运动机构装配体。</span></li>
+              <li><span class="en"><b>Bring your own LLM &amp; safe by design:</b> 12 API presets + custom OpenAI-compatible URLs (DPAPI-encrypted locally); never closes or overwrites user documents.</span><span class="zh"><b>自配大模型与文档安全：</b>内置 12 个主流服务预设及自定义接口（API Key 本机 DPAPI 加密）；绝不关闭或覆盖用户打开的文档。</span></li>
+            </ul>
+
+            <div class="addin-actions">
+              <a class="btn btn-primary" href="https://github.com/workflowcad/Workflow-CAD/releases/download/addin-v1.0.0/SwAiAssistant-Setup-1.0.0.exe">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="en">Download Setup.exe (63.1 MB)</span><span class="zh">下载一键安装包 Setup.exe (63.1 MB)</span>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/workflowcad/Workflow-CAD/releases/tag/addin-v1.0.0" target="_blank" rel="noopener">
+                <span class="en">Release &amp; Portable ZIP</span><span class="zh">发布页与免安装 ZIP</span>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/workflowcad/Workflow-CAD/blob/main/addin/UserGuide_en.md" target="_blank" rel="noopener">
+                <span class="en">User Guide</span><span class="zh">English Guide</span>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/workflowcad/Workflow-CAD/blob/main/addin/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md" target="_blank" rel="noopener">
+                <span class="en">中文手册</span><span class="zh">中文用户手册</span>
+              </a>
+            </div>
+
+            <div class="addin-steps">
+              <div><b>1</b><span><span class="en">Run <code>SwAiAssistant-Setup-1.0.0.exe</code></span><span class="zh">双击运行 <code>SwAiAssistant-Setup-1.0.0.exe</code></span></span></div>
+              <div><b>2</b><span><span class="en">Restart SolidWorks &amp; open the right Task Pane</span><span class="zh">重启 SolidWorks，在右侧任务窗格打开插件</span></span></div>
+              <div><b>3</b><span><span class="en">Enter your OpenAI-compatible API key &amp; start modeling</span><span class="zh">填入 OpenAI 兼容 API Key 并测试保存即可使用</span></span></div>
+            </div>
+
+            <p class="addin-note">
+              <span class="en">Requires an LLM supporting <b>tool / function calling</b> (≥ 64k context recommended; image input optional). The installer is currently unsigned — if Windows SmartScreen prompts, verify the SHA-256 on GitHub Releases and click <em>More info → Run anyway</em>. Non-commercial use only (<a href="https://github.com/workflowcad/Workflow-CAD/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>).</span>
+              <span class="zh">需使用支持<b>工具调用（Function Calling）</b>的大模型（建议上下文 ≥ 64k，支持识图效果更佳）。安装包暂未做商业代码签名，若 Windows SmartScreen 弹出提示，核对 GitHub Releases 校验码后点<em>“更多信息 → 仍要运行”</em>。仅限非商业用途（<a href="https://github.com/workflowcad/Workflow-CAD/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>）。</span>
+            </p>
+          </div>
+
+          <figure class="addin-preview">
+            <div class="window">
+              <div class="window-bar"><i></i><i></i><i></i><span>SOLIDWORKS 2025 · Workflow-CAD Add-in</span></div>
+              <img class="zoomable" src="static/images/showcase/pumpjack_plugin.png" alt="Workflow-CAD SolidWorks Add-in Task Pane inside SolidWorks 2025" loading="lazy">
+            </div>
+            <figcaption>
+              <span class="en">Workflow-CAD running natively inside the SolidWorks 2025 Task Pane (click image to zoom).</span>
+              <span class="zh">Workflow-CAD 原生集成于 SolidWorks 2025 右侧任务窗格（点击图片查看大图）。</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
